@@ -43,10 +43,15 @@ public class Program
         {
             options.AddPolicy("My Policy", options =>
             {
-                options.AllowAnyHeader();
-                options.AllowAnyMethod();
-                options.WithOrigins(builder.Configuration["FrontBaseUrl"]); // URL for The FrontEnd
-                options.AllowCredentials(); // for SignalR
+                //options.AllowAnyHeader();
+                //options.AllowAnyMethod();
+                //options.WithOrigins(builder.Configuration["FrontBaseUrl"]); // URL for The FrontEnd
+                //options.AllowCredentials(); // for SignalR
+
+             options.SetIsOriginAllowed(_ => true) // accpet from any port
+              .AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials();
             });
         });
 
