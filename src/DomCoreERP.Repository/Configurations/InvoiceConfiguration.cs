@@ -8,6 +8,8 @@ public class InvoiceConfiguration : IEntityTypeConfiguration<Invoice>
 {
     public void Configure(EntityTypeBuilder<Invoice> b)
     {
+        b.Property(b => b.RowVersion).IsRowVersion();
+
         b.HasKey(i => i.Id);
 
         b.Property(i => i.InvoiceNumber).HasMaxLength(30).IsRequired();

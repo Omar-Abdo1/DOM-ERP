@@ -4,6 +4,7 @@ using DomCoreERP.Core.DTOS.Payments;
 using DomCoreERP.Core.Entities;
 using DomCoreERP.Core.Enums;
 using DomCoreERP.Core.Exception;
+using DomCoreERP.Core.Extensions;
 using DomCoreERP.Core.Pagination;
 using DomCoreERP.Core.Services;
 using Microsoft.EntityFrameworkCore;
@@ -52,7 +53,9 @@ public class PaymentService : IPaymentService
         if (!string.IsNullOrWhiteSpace(filter.Search))
         {
             var s = filter.Search.Trim();
-            query = query.Where(p => p.Reference != null && p.Reference.Contains(s));
+            var pattern = SearchPattern.Contains(s);
+            query = query.Where(p => p.Reference != null &&
+                                     EF.Functions.ILike(p.Reference, pattern, "\\"));
         }
 
         var totalCount = await query.CountAsync();

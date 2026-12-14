@@ -16,7 +16,7 @@ public static class ApplicationServicesExtension
     public static IServiceCollection AddApplicationServices(this IServiceCollection services, string connectionString)
     {
         services.AddDbContext<DomCoreContext>(options =>
-            options.UseSqlServer(connectionString)
+            options.UseNpgsql(connectionString)
             , 
             ServiceLifetime.Scoped );
 

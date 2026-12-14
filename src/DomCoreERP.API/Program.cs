@@ -1,3 +1,4 @@
+using System.Net.Sockets;
 using System.Threading.RateLimiting;
 
 using DomCoreERP.API.ExtensionsMethod;
@@ -7,6 +8,9 @@ using DomCoreERP.Core.Entities.Email;
 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+
+using Npgsql;
+
 using Serilog;
 
 /*hello world*/
@@ -99,28 +103,37 @@ public class Program
         
         var app = builder.Build();
         
-// Retry DB connection — SQL Server container may not be TCP-ready
-// the instant its healthcheck passes. Retry up to 30 times (2.5 min).
-var startupAttempts = 0;
-while (true)
-{
-    try
-    {
-        await app.UpdateDatabaseAsync();
-        break;
-    }
-    catch (Exception ex) when (
-        startupAttempts < 30 &&
-        (ex.Message.Contains("Could not open a connection") ||
-         ex.Message.Contains("network-related") ||
-         ex.Message.Contains("Login failed")))
-    {
-        startupAttempts++;
-        Console.WriteLine(
-            $"[STARTUP] DB not ready (attempt {startupAttempts}/30): {ex.Message}");
-        await Task.Delay(TimeSpan.FromSeconds(5));
-    }
-}
+// Retry DB connection — PostgreSQL container may still be starting up.
+// Retry up to 30 times (~2.5 minutes at 5s intervals).
+        const int maxAttempts = 30;
+        var startupAttempts = 0;
+
+        while (true)
+        {
+            try
+            {
+                await app.UpdateDatabaseAsync();
+                break;
+            }
+            catch (Exception ex) when (startupAttempts < maxAttempts && IsTransientDbStartupError(ex))
+            {
+                startupAttempts++;
+                Console.WriteLine(
+                    $"[STARTUP] DB not ready (attempt {startupAttempts}/{maxAttempts}): {ex.Message}");
+                await Task.Delay(TimeSpan.FromSeconds(5));
+            }
+        }
+
+        static bool IsTransientDbStartupError(Exception ex)
+        {
+            for (Exception? current = ex; current is not null; current = current.InnerException)
+            {
+                if (current is NpgsqlException or SocketException)
+                    return true;
+            }
+            return false;
+        }
+        
         app.UseMiddleware<ExceptionMiddleWare>(); // custom MiddleWare
 
         if (app.Environment.IsDevelopment())

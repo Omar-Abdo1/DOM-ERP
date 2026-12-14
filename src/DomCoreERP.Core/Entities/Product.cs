@@ -20,8 +20,7 @@ public class Product : BaseEntity
 
     public bool IsActive { get; set; } = true;
 
-    [Timestamp]
-    public byte[] RowVersion { get; set; } = null!;
+    public uint RowVersion { get; set; }
 
     // Navigation
     public ICollection<InventoryMovement> InventoryMovements { get; set; } = new List<InventoryMovement>();

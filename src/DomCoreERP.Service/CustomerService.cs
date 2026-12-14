@@ -32,7 +32,10 @@ public class CustomerService : ICustomerService
         if (!string.IsNullOrWhiteSpace(filter.Search))
         {
             var s = filter.Search.Trim();
-            query = query.Where(c => c.Name.Contains(s) || c.Phone.Contains(s));
+            var pattern = SearchPattern.Contains(s);
+            query = query.Where(c =>
+                EF.Functions.ILike(c.Name, pattern, "\\") ||
+                EF.Functions.ILike(c.Phone, pattern, "\\"));
         }
 
         if (filter.IsActive.HasValue)

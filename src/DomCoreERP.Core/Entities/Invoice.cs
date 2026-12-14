@@ -31,8 +31,7 @@ public class Invoice : BaseEntity
     public Guid CreatedBy { get; set; }              // UserId
     public User CreatedByUser { get; set; } = null!;
 
-    [Timestamp]
-    public byte[] RowVersion { get; set; } = null!;
+    public uint RowVersion { get; set; }
 
     // Navigation
     public ICollection<InvoiceItem> Items { get; set; } = new List<InvoiceItem>();

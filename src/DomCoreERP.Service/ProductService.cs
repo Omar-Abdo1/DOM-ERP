@@ -32,7 +32,10 @@ public class ProductService : IProductService
         if (!string.IsNullOrWhiteSpace(filter.Search))
         {
             var s = filter.Search.Trim();
-            query = query.Where(p => p.Name.Contains(s) || p.SKU.Contains(s));
+            var pattern = SearchPattern.Contains(s);
+            query = query.Where(p =>
+                EF.Functions.ILike(p.Name, pattern, "\\") ||
+                EF.Functions.ILike(p.SKU, pattern, "\\"));
         }
 
         if (filter.IsActive.HasValue)

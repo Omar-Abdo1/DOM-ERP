@@ -1,6 +1,7 @@
 using DomCoreERP.Core;
 using DomCoreERP.Core.DTOS.ActivityLogs;
 using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Extensions;
 using DomCoreERP.Core.Pagination;
 using DomCoreERP.Core.Services;
 using Microsoft.EntityFrameworkCore;
@@ -61,8 +62,9 @@ if (!(_currentUser.IsSuperAdmin && _currentUser.ResolvedCompanyId == null))
         if (!string.IsNullOrWhiteSpace(filter.Search))
         {
             var s = filter.Search.Trim();
-            query = query.Where(a =>
-                a.Description != null && a.Description.Contains(s));
+            var pattern = SearchPattern.Contains(s);
+            query = query.Where(a => a.Description != null
+                                     && EF.Functions.ILike(a.Description, pattern, "\\"));
         }
 
         var totalCount = await query.CountAsync();

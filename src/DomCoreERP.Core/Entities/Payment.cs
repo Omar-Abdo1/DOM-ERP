@@ -21,6 +21,5 @@ public class Payment : BaseEntity
     public Guid ReceivedBy { get; set; }             // UserId
     public User ReceivedByUser { get; set; } = null!;
 
-    [Timestamp]
-    public byte[] RowVersion { get; set; } = null!;
+    public uint RowVersion { get; set; }
 }

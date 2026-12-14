@@ -3,6 +3,7 @@ using DomCoreERP.Core.Constants;
 using DomCoreERP.Core.DTOS.Users;
 using DomCoreERP.Core.Entities;
 using DomCoreERP.Core.Exception;
+using DomCoreERP.Core.Extensions;
 using DomCoreERP.Core.Pagination;
 using DomCoreERP.Core.Services;
 using Microsoft.AspNetCore.Identity;
@@ -61,7 +62,10 @@ public class UserService : IUserService
         if (!string.IsNullOrWhiteSpace(filter.Search))
         {
             var s = filter.Search.Trim();
-            query = query.Where(u => u.FullName.Contains(s) || u.Email!.Contains(s));
+            var pattern = SearchPattern.Contains(s);
+            query = query.Where(u =>
+                EF.Functions.ILike(u.FullName, pattern, "\\") ||
+                (u.Email != null && EF.Functions.ILike(u.Email, pattern, "\\")));
         }
 
         // ── Active filter ──

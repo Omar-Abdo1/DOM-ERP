@@ -4,6 +4,7 @@ using DomCoreERP.Core.DTOS.Companies;
 using DomCoreERP.Core.Entities;
 using DomCoreERP.Core.Enums;
 using DomCoreERP.Core.Exception;
+using DomCoreERP.Core.Extensions;
 using DomCoreERP.Core.Pagination;
 using DomCoreERP.Core.Services;
 using Microsoft.EntityFrameworkCore;
@@ -33,7 +34,10 @@ public class CompanyService : ICompanyService
         if (!string.IsNullOrWhiteSpace(filter.Search))
         {
             var s = filter.Search.Trim();
-            query = query.Where(c => c.Name.Contains(s) || c.Email!.Contains(s));
+            var pattern = SearchPattern.Contains(s);
+            query = query.Where(c =>
+                EF.Functions.ILike(c.Name, pattern, "\\") ||
+                (c.Email != null && EF.Functions.ILike(c.Email, pattern, "\\")));
         }
 
         if (filter.Status.HasValue)

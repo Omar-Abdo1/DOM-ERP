@@ -3,6 +3,8 @@ using DomCoreERP.Core.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
+using Npgsql;
+
 namespace DomCoreERP.Service;
 
 public class RetryService : IRetryService
@@ -50,7 +52,15 @@ public class RetryService : IRetryService
 
         throw new InvalidOperationException("unreachable");
     }
+    
+    private static bool IsWhitelistedUniqueRace(PostgresException pg)
+    {
+        if (pg.SqlState != PostgresErrorCodes.UniqueViolation) // "23505"
+            return false;
 
+        return pg.ConstraintName is "IX_Invoices_InvoiceNumber"; // add only race-prone unique constraints
+    }
+    private const string InvoiceNumberUniqueIndex = "IX_Invoices_CompanyId_InvoiceNumber";
     /// <summary>
     /// Override in derived classes to add custom retryable exception types (e.g., deadlocks, timeouts).
     /// </summary>
@@ -61,18 +71,10 @@ public class RetryService : IRetryService
             return true;
 
         // 2. Unique constraint / duplicate key violation
-        if (ex is DbUpdateException dbEx && dbEx.InnerException is { } inner)
+        if (ex is DbUpdateException { InnerException: PostgresException pg }
+            && pg.SqlState == PostgresErrorCodes.UniqueViolation)
         {
-            if (inner is Microsoft.Data.SqlClient.SqlException { Number: 2601 or 2627 }) return true;
-            // if (inner is Npgsql.PostgresException { SqlState: "23505" }) return true;
-            // if (inner is Microsoft.Data.Sqlite.SqliteException { SqliteErrorCode: 19 }) return true;
-
-            // Provider-agnostic fallback (works across SQL Server, PostgreSQL, MySQL, SQLite)
-            var msg = inner.Message;
-            return msg.Contains("UNIQUE", StringComparison.OrdinalIgnoreCase)
-                || msg.Contains("duplicate key", StringComparison.OrdinalIgnoreCase)
-                || msg.Contains("duplicate entry", StringComparison.OrdinalIgnoreCase)
-                || msg.Contains("23505", StringComparison.Ordinal);
+            return string.Equals(pg.ConstraintName, InvoiceNumberUniqueIndex, StringComparison.Ordinal);
         }
 
         return false;

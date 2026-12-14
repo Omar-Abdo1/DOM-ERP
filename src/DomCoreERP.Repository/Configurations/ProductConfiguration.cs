@@ -8,6 +8,7 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
 {
     public void Configure(EntityTypeBuilder<Product> b)
     {
+        b.Property(b => b.RowVersion).IsRowVersion();
         b.HasKey(p => p.Id);
 
         b.Property(p => p.Name).HasMaxLength(200).IsRequired();

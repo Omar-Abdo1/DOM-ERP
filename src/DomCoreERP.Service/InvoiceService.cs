@@ -41,9 +41,10 @@ public class InvoiceService : IInvoiceService
         if (!string.IsNullOrWhiteSpace(filter.Search))
         {
             var s = filter.Search.Trim();
+            var pattern = SearchPattern.Contains(s);
             query = query.Where(i =>
-                i.InvoiceNumber.Contains(s) ||
-                i.Customer.Name.Contains(s));
+                EF.Functions.ILike(i.InvoiceNumber, pattern, "\\") ||
+                EF.Functions.ILike(i.Customer.Name, pattern, "\\"));
         }
 
         if (filter.Status.HasValue)
