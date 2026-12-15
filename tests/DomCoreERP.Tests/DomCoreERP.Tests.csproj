@@ -29,8 +29,4 @@
     <ProjectReference Include="..\..\src\DomCoreERP.Repository\DomCoreERP.Repository.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Modules\Core\" />
-  </ItemGroup>
-
 </Project>

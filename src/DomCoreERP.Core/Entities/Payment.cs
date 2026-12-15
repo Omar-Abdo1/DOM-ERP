@@ -1,10 +1,12 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
+
 using DomCoreERP.Core.Entities.Core;
 using DomCoreERP.Core.Enums;
 
 namespace DomCoreERP.Core.Entities;
 
-public class Payment : BaseEntity
+public class Payment : BaseEntity , ITenantEntity
 {
     public Guid CompanyId { get; set; }
     public Company Company { get; set; } = null!;
@@ -22,4 +24,6 @@ public class Payment : BaseEntity
     public User ReceivedByUser { get; set; } = null!;
 
     public uint RowVersion { get; set; }
+    
+    public JsonDocument? CustomFields { get; set; }
 }

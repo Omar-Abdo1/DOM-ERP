@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 using DomCoreERP.Core.Entities.Core;
 using DomCoreERP.Core.Enums;
 
@@ -12,6 +14,8 @@ public class Company : BaseEntity
     public string? Address { get; set; }
     public string? LogoUrl { get; set; }
     public CompanyStatus Status { get; set; } = CompanyStatus.Active;
+    
+    public JsonDocument? CustomFields { get; set; }
 
     // Navigation
     public ICollection<User> Users { get; set; } = new List<User>();

@@ -10,6 +10,8 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
     {
         b.Property(b => b.RowVersion).IsRowVersion();
         b.HasKey(p => p.Id);
+        
+        b.Property(x => x.CustomFields).HasColumnType("jsonb");
 
         b.Property(p => p.Name).HasMaxLength(200).IsRequired();
         b.Property(p => p.SKU).HasMaxLength(50).IsRequired();

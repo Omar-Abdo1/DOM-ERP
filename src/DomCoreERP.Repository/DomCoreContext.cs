@@ -1,10 +1,13 @@
+using System.Linq.Expressions;
 using System.Reflection;
 using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities.Core;
 using DomCoreERP.Core.Entities.Modules.Core;
 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Query;
 
 using Module = DomCoreERP.Core.Entities.Modules.Core.Module;
 
@@ -40,27 +43,26 @@ public class DomCoreContext : IdentityDbContext<User, IdentityRole<Guid>, Guid>
         builder.Entity<IdentityUserLogin<Guid>>().ToTable("UserLogins");
         builder.Entity<IdentityRoleClaim<Guid>>().ToTable("RoleClaims");
         builder.Entity<IdentityUserToken<Guid>>().ToTable("UserTokens");
+        
+        foreach (var entityType in builder.Model.GetEntityTypes())
+        {
+            if (typeof(ITenantEntity).IsAssignableFrom(entityType.ClrType))
+            {
+                // Builds: e => (_currentUser.IsSuperAdmin && _currentUser.ResolvedCompanyId == null)
+                //              || e.CompanyId == (_currentUser.ResolvedCompanyId ?? _currentUser.CompanyId)
+                var parameter = Expression.Parameter(entityType.ClrType, "e");
+                var body = ReplacingExpressionVisitor.Replace(
+                    ((Expression<Func<ITenantEntity, bool>>)(e =>
+                        (_currentUser.IsSuperAdmin && _currentUser.ResolvedCompanyId == null) ||
+                        e.CompanyId == (_currentUser.ResolvedCompanyId ?? _currentUser.CompanyId))).Parameters[0],
+                    parameter,
+                    ((Expression<Func<ITenantEntity, bool>>)(e =>
+                        (_currentUser.IsSuperAdmin && _currentUser.ResolvedCompanyId == null) ||
+                        e.CompanyId == (_currentUser.ResolvedCompanyId ?? _currentUser.CompanyId))).Body);
 
-        // ── Tenant query filters, one per entity, explicit ──
-        builder.Entity<Product>().HasQueryFilter(p =>
-            (_currentUser.IsSuperAdmin && _currentUser.ResolvedCompanyId == null)
-            || p.CompanyId == (_currentUser.ResolvedCompanyId ?? _currentUser.CompanyId));
-
-        builder.Entity<Customer>().HasQueryFilter(c =>
-            (_currentUser.IsSuperAdmin && _currentUser.ResolvedCompanyId == null)
-            || c.CompanyId == (_currentUser.ResolvedCompanyId ?? _currentUser.CompanyId));
-
-        builder.Entity<Invoice>().HasQueryFilter(i =>
-            (_currentUser.IsSuperAdmin && _currentUser.ResolvedCompanyId == null)
-            || i.CompanyId == (_currentUser.ResolvedCompanyId ?? _currentUser.CompanyId));
-
-        builder.Entity<Payment>().HasQueryFilter(p =>
-            (_currentUser.IsSuperAdmin && _currentUser.ResolvedCompanyId == null)
-            || p.CompanyId == (_currentUser.ResolvedCompanyId ?? _currentUser.CompanyId));
-
-        builder.Entity<InventoryMovement>().HasQueryFilter(m =>
-            (_currentUser.IsSuperAdmin && _currentUser.ResolvedCompanyId == null)
-            || m.CompanyId == (_currentUser.ResolvedCompanyId ?? _currentUser.CompanyId));
+                builder.Entity(entityType.ClrType).HasQueryFilter(Expression.Lambda(body, parameter));
+            }
+        }
 
         // User has nullable CompanyId — SuperAdmin has none
         builder.Entity<User>().HasQueryFilter(u =>
@@ -85,8 +87,21 @@ public class DomCoreContext : IdentityDbContext<User, IdentityRole<Guid>, Guid>
     public DbSet<InventoryMovement> InventoryMovements => Set<InventoryMovement>();
     public DbSet<ActivityLog> ActivityLogs => Set<ActivityLog>();
     
-    public DbSet<Module> Modules { get; set; }
-    public DbSet<CompanyModule> CompanyModules { get; set; }
-    public DbSet<CompanyModuleEvent> CompanyModuleEvents { get; set; }
+    //phase 1
+    public DbSet<Module> Modules => Set<Module>();
+    public DbSet<CompanyModule> CompanyModules => Set<CompanyModule>();
+    public DbSet<CompanyModuleEvent> CompanyModuleEvents =>  Set<CompanyModuleEvent>();
+    
+    //phase 2
+    public DbSet<CompanySettings> CompanySettings => Set<CompanySettings>();
+    public DbSet<Branch> Branches => Set<Branch>();
+    public DbSet<CompanyRole> CompanyRoles => Set<CompanyRole>();
+    public DbSet<CompanyRolePermission> CompanyRolePermissions => Set<CompanyRolePermission>();
+    public DbSet<UserCompanyRole> UserCompanyRoles => Set<UserCompanyRole>();
+    public DbSet<UserCompanyRoleBranch> UserCompanyRoleBranches => Set<UserCompanyRoleBranch>();
+    public DbSet<CustomFieldDefinition> CustomFieldDefinitions => Set<CustomFieldDefinition>();
+    public DbSet<DocumentSequence> DocumentSequences => Set<DocumentSequence>();
+    public DbSet<Category> Categories => Set<Category>();
+    public DbSet<Unit> Units => Set<Unit>();
     
 }

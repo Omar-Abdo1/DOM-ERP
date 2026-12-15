@@ -1,10 +1,12 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
+
 using DomCoreERP.Core.Entities.Core;
 using DomCoreERP.Core.Enums;
 
 namespace DomCoreERP.Core.Entities;
 
-public class Invoice : BaseEntity
+public class Invoice : BaseEntity , ITenantEntity
 {
     public Guid CompanyId { get; set; }
     public Company Company { get; set; } = null!;
@@ -32,6 +34,8 @@ public class Invoice : BaseEntity
     public User CreatedByUser { get; set; } = null!;
 
     public uint RowVersion { get; set; }
+    
+    public JsonDocument? CustomFields { get; set; }
 
     // Navigation
     public ICollection<InvoiceItem> Items { get; set; } = new List<InvoiceItem>();

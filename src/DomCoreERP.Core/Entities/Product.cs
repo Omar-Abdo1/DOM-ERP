@@ -1,9 +1,11 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
+
 using DomCoreERP.Core.Entities.Core;
 
 namespace DomCoreERP.Core.Entities;
 
-public class Product : BaseEntity
+public class Product : BaseEntity , ITenantEntity
 {
     public Guid CompanyId { get; set; }
     public Company Company { get; set; } = null!;
@@ -21,6 +23,8 @@ public class Product : BaseEntity
     public bool IsActive { get; set; } = true;
 
     public uint RowVersion { get; set; }
+    
+    public JsonDocument? CustomFields { get; set; }
 
     // Navigation
     public ICollection<InventoryMovement> InventoryMovements { get; set; } = new List<InventoryMovement>();

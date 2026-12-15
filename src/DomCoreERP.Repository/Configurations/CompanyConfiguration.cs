@@ -10,6 +10,8 @@ public class CompanyConfiguration : IEntityTypeConfiguration<Company>
     {
         b.HasKey(c => c.Id);
 
+        b.Property(x => x.CustomFields).HasColumnType("jsonb");
+
         b.Property(c => c.Name).HasMaxLength(200).IsRequired();
         b.Property(c => c.Description).HasMaxLength(1000);
         b.Property(c => c.Email).HasMaxLength(200);

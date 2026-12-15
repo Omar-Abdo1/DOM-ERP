@@ -9,6 +9,8 @@ public class InvoiceConfiguration : IEntityTypeConfiguration<Invoice>
     public void Configure(EntityTypeBuilder<Invoice> b)
     {
         b.Property(b => b.RowVersion).IsRowVersion();
+        
+        b.Property(x => x.CustomFields).HasColumnType("jsonb");
 
         b.HasKey(i => i.Id);
 

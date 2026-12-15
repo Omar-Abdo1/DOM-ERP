@@ -1,8 +1,10 @@
+using System.Text.Json;
+
 using DomCoreERP.Core.Entities.Core;
 
 namespace DomCoreERP.Core.Entities;
 
-public class Customer : BaseEntity
+public class Customer : BaseEntity , ITenantEntity
 {
     public Guid CompanyId { get; set; }
     public Company Company { get; set; } = null!;
@@ -13,6 +15,8 @@ public class Customer : BaseEntity
     public string? Address { get; set; }
     public string? Notes { get; set; }
     public bool IsActive { get; set; } = true;
+    
+    public JsonDocument? CustomFields { get; set; }
 
     // Navigation
     public ICollection<Invoice> Invoices { get; set; } = new List<Invoice>();

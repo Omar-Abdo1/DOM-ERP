@@ -3,7 +3,7 @@ using DomCoreERP.Core.Enums;
 
 namespace DomCoreERP.Core.Entities;
 
-public class InventoryMovement : BaseEntity
+public class InventoryMovement : BaseEntity , ITenantEntity
 {
     public Guid CompanyId { get; set; }
     public Company Company { get; set; } = null!;

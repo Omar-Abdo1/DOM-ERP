@@ -9,6 +9,8 @@ public class PaymentConfiguration : IEntityTypeConfiguration<Payment>
     public void Configure(EntityTypeBuilder<Payment> b)
     {
         b.Property(b => b.RowVersion).IsRowVersion();
+        
+        b.Property(x => x.CustomFields).HasColumnType("jsonb");
 
         b.HasKey(p => p.Id);
 

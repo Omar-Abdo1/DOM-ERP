@@ -9,7 +9,9 @@ public class CustomerConfiguration : IEntityTypeConfiguration<Customer>
     public void Configure(EntityTypeBuilder<Customer> b)
     {
         b.HasKey(c => c.Id);
-
+        
+        b.Property(x => x.CustomFields).HasColumnType("jsonb");
+        
         b.Property(c => c.Name).HasMaxLength(200).IsRequired();
         b.Property(c => c.Phone).HasMaxLength(30).IsRequired();
         b.Property(c => c.Email).HasMaxLength(200);
