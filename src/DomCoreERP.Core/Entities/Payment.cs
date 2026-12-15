@@ -26,4 +26,10 @@ public class Payment : BaseEntity , ITenantEntity
     public uint RowVersion { get; set; }
     
     public JsonDocument? CustomFields { get; set; }
+    
+    public Guid? BranchId { get; set; }
+    public PaymentKind Kind { get; set; } = PaymentKind.Receipt;
+    public string? IdempotencyKey { get; set; }
+    public string? RequestHash { get; set; }
+    public Guid? AccountId { get; set; } // no FK until Phase 4
 }

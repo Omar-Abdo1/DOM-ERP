@@ -1,4 +1,6 @@
 using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities.Modules.Core;
+
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -38,6 +40,30 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
         // ── Filter indexes ──
         b.HasIndex(p => new { p.CompanyId, p.IsActive });       // active product list
         b.HasIndex(p => new { p.CompanyId, p.Name });           // search by name
-        b.HasIndex(p => new { p.CompanyId, p.CreatedAt });      // sort by newest
+        b.HasIndex(p => new { p.CompanyId, p.CreatedAt }); 
+        // sort by newest
+        
+        // Add:
+        b.Property(x => x.ItemType)
+            .HasConversion<string>()
+            .HasMaxLength(20)
+            .HasDefaultValueSql("'Stock'")
+            .IsRequired();
+
+        b.HasOne<Category>()
+            .WithMany()
+            .HasForeignKey(x => new { x.CompanyId, x.CategoryId })
+            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .OnDelete(DeleteBehavior.Restrict)
+            .IsRequired(false);
+
+        b.HasOne<Unit>()
+            .WithMany()
+            .HasForeignKey(x => new { x.CompanyId, x.UnitId })
+            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .OnDelete(DeleteBehavior.Restrict)
+            .IsRequired(false);
+
+        b.HasAlternateKey(x => new { x.CompanyId, x.Id });
     }
 }

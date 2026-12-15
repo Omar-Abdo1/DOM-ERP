@@ -17,6 +17,8 @@ public class Customer : BaseEntity , ITenantEntity
     public bool IsActive { get; set; } = true;
     
     public JsonDocument? CustomFields { get; set; }
+    
+    public string? Code { get; set; }
 
     // Navigation
     public ICollection<Invoice> Invoices { get; set; } = new List<Invoice>();

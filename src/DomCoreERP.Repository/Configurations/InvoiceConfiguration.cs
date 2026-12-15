@@ -1,4 +1,6 @@
 using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities.Modules.Core;
+
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -61,5 +63,21 @@ public class InvoiceConfiguration : IEntityTypeConfiguration<Invoice>
         b.HasIndex(i => new { i.CompanyId, i.InvoiceDate });   // recent invoices (dashboard)
         b.HasIndex(i => new { i.CompanyId, i.Status });        // filter by status
         b.HasIndex(i => new { i.CompanyId, i.CustomerId });    // customer's invoices
+        
+        b.Property(x => x.CalculationModel)
+            .HasConversion<string>()
+            .HasMaxLength(20)
+            .HasDefaultValueSql("'Legacy'")
+            .IsRequired();
+
+        b.HasOne<Branch>()
+            .WithMany()
+            .HasForeignKey(x => new { x.CompanyId, x.BranchId })
+            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .OnDelete(DeleteBehavior.Restrict)
+            .IsRequired(false);
+
+        b.HasAlternateKey(x => new { x.CompanyId, x.Id });
+        b.HasIndex(x => new { x.CompanyId, x.BranchId });
     }
 }

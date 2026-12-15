@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
 
 using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Enums;
 
 namespace DomCoreERP.Core.Entities;
 
@@ -25,6 +26,10 @@ public class Product : BaseEntity , ITenantEntity
     public uint RowVersion { get; set; }
     
     public JsonDocument? CustomFields { get; set; }
+    
+    public ProductItemType ItemType { get; set; } = ProductItemType.Stock;
+    public Guid? CategoryId { get; set; }
+    public Guid? UnitId { get; set; }
 
     // Navigation
     public ICollection<InventoryMovement> InventoryMovements { get; set; } = new List<InventoryMovement>();

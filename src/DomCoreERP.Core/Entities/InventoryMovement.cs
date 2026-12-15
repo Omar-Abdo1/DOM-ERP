@@ -23,4 +23,7 @@ public class InventoryMovement : BaseEntity , ITenantEntity
 
     public Guid CreatedBy { get; set; }              // UserId
     public User CreatedByUser { get; set; } = null!;
+    
+    public Guid? WarehouseId { get; set; }
+    public Guid? BranchId { get; set; }
 }

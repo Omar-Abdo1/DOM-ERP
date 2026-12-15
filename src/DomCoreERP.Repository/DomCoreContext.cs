@@ -3,6 +3,8 @@ using System.Reflection;
 using DomCoreERP.Core.Entities;
 using DomCoreERP.Core.Entities.Core;
 using DomCoreERP.Core.Entities.Modules.Core;
+using DomCoreERP.Core.Entities.Modules.Inventory;
+using DomCoreERP.Core.Entities.Modules.Sales;
 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -99,5 +101,14 @@ public class DomCoreContext : IdentityDbContext<User, IdentityRole<Guid>, Guid>
     public DbSet<DocumentSequence> DocumentSequences => Set<DocumentSequence>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Unit> Units => Set<Unit>();
+    
+    //phase 3
+    public DbSet<Warehouse> Warehouses => Set<Warehouse>();
+    public DbSet<StockLevel> StockLevels => Set<StockLevel>();
+    public DbSet<StockTransfer> StockTransfers => Set<StockTransfer>();
+    public DbSet<StockTransferItem> StockTransferItems => Set<StockTransferItem>();
+    public DbSet<ProductInventorySettings> ProductInventorySettings => Set<ProductInventorySettings>();
+    public DbSet<SalesReturn> SalesReturns => Set<SalesReturn>();
+    public DbSet<SalesReturnItem> SalesReturnItems => Set<SalesReturnItem>();
     
 }

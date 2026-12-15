@@ -1,4 +1,7 @@
 using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities.Modules.Core;
+using DomCoreERP.Core.Entities.Modules.Inventory;
+
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -36,5 +39,21 @@ public class InventoryMovementConfiguration : IEntityTypeConfiguration<Inventory
         b.HasIndex(m => new { m.ProductId, m.CreatedAt });   // product's history
         // "find all movements from invoice X"
         b.HasIndex(m => new { m.ReferenceType, m.ReferenceId });
+        
+        b.HasOne<Warehouse>()
+            .WithMany()
+            .HasForeignKey(x => new { x.CompanyId, x.WarehouseId })
+            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .OnDelete(DeleteBehavior.Restrict)
+            .IsRequired(false);
+
+        b.HasOne<Branch>()
+            .WithMany()
+            .HasForeignKey(x => new { x.CompanyId, x.BranchId })
+            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .OnDelete(DeleteBehavior.Restrict)
+            .IsRequired(false);
+
+        b.HasIndex(x => new { x.CompanyId, x.WarehouseId });
     }
 }

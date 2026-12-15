@@ -29,5 +29,10 @@ public class CustomerConfiguration : IEntityTypeConfiguration<Customer>
         b.HasIndex(c => new { c.CompanyId, c.IsActive });
         b.HasIndex(c => new { c.CompanyId, c.Name });    // search by name
         b.HasIndex(c => new { c.CompanyId, c.Phone });   // search by phone
+        
+        b.Property(x => x.Code).HasMaxLength(50);
+        b.HasIndex(x => new { x.CompanyId, x.Code })
+            .IsUnique()
+            .HasFilter("\"Code\" IS NOT NULL");
     }
 }

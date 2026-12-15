@@ -36,6 +36,9 @@ public class Invoice : BaseEntity , ITenantEntity
     public uint RowVersion { get; set; }
     
     public JsonDocument? CustomFields { get; set; }
+    
+    public Guid? BranchId { get; set; }
+    public InvoiceCalculationModel CalculationModel { get; set; } = InvoiceCalculationModel.Legacy;
 
     // Navigation
     public ICollection<InvoiceItem> Items { get; set; } = new List<InvoiceItem>();

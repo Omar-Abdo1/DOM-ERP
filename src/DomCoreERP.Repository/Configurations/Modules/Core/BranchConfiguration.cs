@@ -14,8 +14,10 @@ public class BranchConfiguration : IEntityTypeConfiguration<Branch>
 
         b.Property(x => x.Name).IsRequired().HasMaxLength(200);
         b.Property(x => x.Code).IsRequired().HasMaxLength(50);
+        
         b.Property(x => x.IsActive).IsRequired().HasDefaultValue(true);
-
+        b.HasAlternateKey(x => new { x.CompanyId, x.Id });
+        
         b.HasOne<Company>()
             .WithMany()
             .HasForeignKey(x => x.CompanyId)

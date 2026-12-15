@@ -1,4 +1,6 @@
 using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities.Modules.Core;
+
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -40,5 +42,20 @@ public class PaymentConfiguration : IEntityTypeConfiguration<Payment>
         // ── Indexes ──
         b.HasIndex(p => new { p.CompanyId, p.PaymentDate });    // recent payments list
         b.HasIndex(p => p.InvoiceId);                            // payments for invoice
+        
+        b.Property(x => x.Kind).IsRequired().HasConversion<string>().HasMaxLength(20).HasDefaultValueSql("'Receipt'");
+        b.Property(x => x.IdempotencyKey).HasMaxLength(100);
+        b.Property(x => x.RequestHash).HasMaxLength(64);
+
+        b.HasOne<Branch>()
+            .WithMany()
+            .HasForeignKey(x => new { x.CompanyId, x.BranchId })
+            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .OnDelete(DeleteBehavior.Restrict)
+            .IsRequired(false);
+
+        b.HasIndex(x => new { x.CompanyId, x.IdempotencyKey })
+            .IsUnique()
+            .HasFilter("\"IdempotencyKey\" IS NOT NULL");
     }
 }
