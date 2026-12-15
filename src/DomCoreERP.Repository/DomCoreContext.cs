@@ -44,22 +44,18 @@ public class DomCoreContext : IdentityDbContext<User, IdentityRole<Guid>, Guid>
         builder.Entity<IdentityRoleClaim<Guid>>().ToTable("RoleClaims");
         builder.Entity<IdentityUserToken<Guid>>().ToTable("UserTokens");
         
+        // Define the filter template once outside the loop
+        Expression<Func<ITenantEntity, bool>> tenantFilter = e =>
+            (_currentUser.IsSuperAdmin && _currentUser.ResolvedCompanyId == null) ||
+            EF.Property<Guid>(e, nameof(ITenantEntity.CompanyId)) == (_currentUser.ResolvedCompanyId ?? _currentUser.CompanyId);
+
+           // Apply it to every entity implementing ITenantEntity
         foreach (var entityType in builder.Model.GetEntityTypes())
         {
             if (typeof(ITenantEntity).IsAssignableFrom(entityType.ClrType))
             {
-                // Builds: e => (_currentUser.IsSuperAdmin && _currentUser.ResolvedCompanyId == null)
-                //              || e.CompanyId == (_currentUser.ResolvedCompanyId ?? _currentUser.CompanyId)
                 var parameter = Expression.Parameter(entityType.ClrType, "e");
-                var body = ReplacingExpressionVisitor.Replace(
-                    ((Expression<Func<ITenantEntity, bool>>)(e =>
-                        (_currentUser.IsSuperAdmin && _currentUser.ResolvedCompanyId == null) ||
-                        e.CompanyId == (_currentUser.ResolvedCompanyId ?? _currentUser.CompanyId))).Parameters[0],
-                    parameter,
-                    ((Expression<Func<ITenantEntity, bool>>)(e =>
-                        (_currentUser.IsSuperAdmin && _currentUser.ResolvedCompanyId == null) ||
-                        e.CompanyId == (_currentUser.ResolvedCompanyId ?? _currentUser.CompanyId))).Body);
-
+                var body = ReplacingExpressionVisitor.Replace(tenantFilter.Parameters[0], parameter, tenantFilter.Body);
                 builder.Entity(entityType.ClrType).HasQueryFilter(Expression.Lambda(body, parameter));
             }
         }
