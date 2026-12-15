@@ -29,6 +29,8 @@ public static class ApplicationServicesExtension
         services.AddScoped<RoleSeeder>();
         services.AddScoped<AdminSeeder>();
         services.AddScoped<DbSeeder>();
+        services.AddScoped<ModuleSeeder>();
+
 
 
         // Repositotries :

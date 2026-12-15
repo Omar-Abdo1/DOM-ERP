@@ -1,8 +1,12 @@
 using System.Reflection;
 using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities.Modules.Core;
+
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+
+using Module = DomCoreERP.Core.Entities.Modules.Core.Module;
 
 namespace DomCoreERP.Repository;
 
@@ -26,7 +30,7 @@ public class DomCoreContext : IdentityDbContext<User, IdentityRole<Guid>, Guid>
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
-
+        
         builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
         builder.Entity<User>().ToTable("Users");
@@ -80,4 +84,9 @@ public class DomCoreContext : IdentityDbContext<User, IdentityRole<Guid>, Guid>
     public DbSet<Payment> Payments => Set<Payment>();
     public DbSet<InventoryMovement> InventoryMovements => Set<InventoryMovement>();
     public DbSet<ActivityLog> ActivityLogs => Set<ActivityLog>();
+    
+    public DbSet<Module> Modules { get; set; }
+    public DbSet<CompanyModule> CompanyModules { get; set; }
+    public DbSet<CompanyModuleEvent> CompanyModuleEvents { get; set; }
+    
 }

@@ -375,6 +375,132 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("InvoiceItems");
                 });
 
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Core.CompanyModule", b =>
+                {
+                    b.Property<Guid>("CompanyId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ModuleId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("AdminNote")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<DateTime?>("DisabledAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("DisabledBy")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("EnabledAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid?>("EnabledBy")
+                        .HasColumnType("uuid");
+
+                    b.Property<bool>("IsEnabled")
+                        .HasColumnType("boolean");
+
+                    b.HasKey("CompanyId", "ModuleId");
+
+                    b.HasIndex("DisabledBy");
+
+                    b.HasIndex("EnabledBy");
+
+                    b.HasIndex("ModuleId");
+
+                    b.HasIndex("CompanyId", "IsEnabled");
+
+                    b.ToTable("CompanyModules", (string)null);
+                });
+
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Core.CompanyModuleEvent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateTime>("At")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("By")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("CompanyId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("ModuleId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("By");
+
+                    b.HasIndex("ModuleId");
+
+                    b.HasIndex("CompanyId", "ModuleId", "At");
+
+                    b.ToTable("CompanyModuleEvents", (string)null);
+                });
+
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Core.Module", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
+
+                    b.ToTable("Modules", (string)null);
+                });
+
             modelBuilder.Entity("DomCoreERP.Core.Entities.Payment", b =>
                 {
                     b.Property<Guid>("Id")
@@ -876,6 +1002,60 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("Invoice");
 
                     b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Core.CompanyModule", b =>
+                {
+                    b.HasOne("DomCoreERP.Core.Entities.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.Core.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("DisabledBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DomCoreERP.Core.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("EnabledBy")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DomCoreERP.Core.Entities.Modules.Core.Module", "Module")
+                        .WithMany()
+                        .HasForeignKey("ModuleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Company");
+
+                    b.Navigation("Module");
+                });
+
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Core.CompanyModuleEvent", b =>
+                {
+                    b.HasOne("DomCoreERP.Core.Entities.User", null)
+                        .WithMany()
+                        .HasForeignKey("By")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.Core.Entities.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.Core.Entities.Modules.Core.Module", "Module")
+                        .WithMany()
+                        .HasForeignKey("ModuleId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Company");
+
+                    b.Navigation("Module");
                 });
 
             modelBuilder.Entity("DomCoreERP.Core.Entities.Payment", b =>

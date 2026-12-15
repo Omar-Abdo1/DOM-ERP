@@ -17,15 +17,18 @@ public static class UpdatingDataBase
         {
             logger.LogInformation("Applying migrations...");
             await services.GetRequiredService<DomCoreContext>().Database.MigrateAsync();
+            
+            logger.LogInformation("Seeding Modules...");
+            await services.GetRequiredService<ModuleSeeder>().SeedAsync();
 
             logger.LogInformation("Seeding roles...");
-            await services.GetRequiredService<RoleSeeder>().SeedAsync();       // 1st
+            await services.GetRequiredService<RoleSeeder>().SeedAsync();       
 
             logger.LogInformation("Seeding Super Admin...");
-            await services.GetRequiredService<AdminSeeder>().SeedAsync();      // 2nd
+            await services.GetRequiredService<AdminSeeder>().SeedAsync();      
 
             logger.LogInformation("Seeding demo data...");
-            await services.GetRequiredService<DbSeeder>().SeedAsync();         // 3rd
+            await services.GetRequiredService<DbSeeder>().SeedAsync();         
 
             logger.LogInformation("Database ready.");
         }
