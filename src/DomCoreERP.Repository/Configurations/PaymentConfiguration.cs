@@ -31,7 +31,8 @@ public class PaymentConfiguration : IEntityTypeConfiguration<Payment>
 
         b.HasOne(p => p.Invoice)
             .WithMany(i => i.Payments)
-            .HasForeignKey(p => p.InvoiceId)
+            .HasForeignKey(p => new { p.CompanyId, p.InvoiceId })
+            .HasPrincipalKey(i => new { i.CompanyId, i.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasOne(p => p.ReceivedByUser)

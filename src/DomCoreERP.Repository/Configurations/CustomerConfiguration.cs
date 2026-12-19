@@ -34,5 +34,8 @@ public class CustomerConfiguration : IEntityTypeConfiguration<Customer>
         b.HasIndex(x => new { x.CompanyId, x.Code })
             .IsUnique()
             .HasFilter("\"Code\" IS NOT NULL");
+        
+        // Required as the principal key for Invoices.(CompanyId, CustomerId)
+        b.HasAlternateKey(x => new { x.CompanyId, x.Id });
     }
 }

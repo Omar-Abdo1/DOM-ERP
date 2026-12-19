@@ -258,6 +258,8 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("CompanyId", "CreatedAt");
 
+                    b.HasIndex("CompanyId", "ProductId");
+
                     b.HasIndex("CompanyId", "WarehouseId");
 
                     b.HasIndex("ProductId", "CreatedAt");
@@ -350,8 +352,6 @@ namespace DomCoreERP.Repository.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CreatedBy");
-
-                    b.HasIndex("CustomerId");
 
                     b.HasIndex("CompanyId", "BranchId");
 
@@ -1323,6 +1323,8 @@ namespace DomCoreERP.Repository.Migrations
                         .IsUnique()
                         .HasFilter("\"IdempotencyKey\" IS NOT NULL");
 
+                    b.HasIndex("CompanyId", "InvoiceId");
+
                     b.HasIndex("CompanyId", "PaymentDate");
 
                     b.ToTable("Payments");
@@ -1734,17 +1736,18 @@ namespace DomCoreERP.Repository.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Product", "Product")
-                        .WithMany("InventoryMovements")
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("DomCoreERP.Core.Entities.Modules.Core.Branch", null)
                         .WithMany()
                         .HasForeignKey("CompanyId", "BranchId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DomCoreERP.Core.Entities.Product", "Product")
+                        .WithMany("InventoryMovements")
+                        .HasForeignKey("CompanyId", "ProductId")
+                        .HasPrincipalKey("CompanyId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.HasOne("DomCoreERP.Core.Entities.Modules.Inventory.Warehouse", null)
                         .WithMany()
@@ -1773,17 +1776,18 @@ namespace DomCoreERP.Repository.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Customer", "Customer")
-                        .WithMany("Invoices")
-                        .HasForeignKey("CustomerId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("DomCoreERP.Core.Entities.Modules.Core.Branch", null)
                         .WithMany()
                         .HasForeignKey("CompanyId", "BranchId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DomCoreERP.Core.Entities.Customer", "Customer")
+                        .WithMany("Invoices")
+                        .HasForeignKey("CompanyId", "CustomerId")
+                        .HasPrincipalKey("CompanyId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.Navigation("Company");
 
@@ -1794,12 +1798,6 @@ namespace DomCoreERP.Repository.Migrations
 
             modelBuilder.Entity("DomCoreERP.Core.Entities.InvoiceItem", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Product", null)
-                        .WithMany("InvoiceItems")
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("DomCoreERP.Core.Entities.Invoice", "Invoice")
                         .WithMany("Items")
                         .HasForeignKey("CompanyId", "InvoiceId")
@@ -1808,7 +1806,7 @@ namespace DomCoreERP.Repository.Migrations
                         .IsRequired();
 
                     b.HasOne("DomCoreERP.Core.Entities.Product", "Product")
-                        .WithMany()
+                        .WithMany("InvoiceItems")
                         .HasForeignKey("CompanyId", "ProductId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -2154,12 +2152,6 @@ namespace DomCoreERP.Repository.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Invoice", "Invoice")
-                        .WithMany("Payments")
-                        .HasForeignKey("InvoiceId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("DomCoreERP.Core.Entities.User", "ReceivedByUser")
                         .WithMany()
                         .HasForeignKey("ReceivedBy")
@@ -2171,6 +2163,13 @@ namespace DomCoreERP.Repository.Migrations
                         .HasForeignKey("CompanyId", "BranchId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("DomCoreERP.Core.Entities.Invoice", "Invoice")
+                        .WithMany("Payments")
+                        .HasForeignKey("CompanyId", "InvoiceId")
+                        .HasPrincipalKey("CompanyId", "Id")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.Navigation("Company");
 

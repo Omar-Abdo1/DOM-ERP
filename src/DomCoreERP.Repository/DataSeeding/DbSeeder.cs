@@ -102,7 +102,7 @@ public class DbSeeder
                 ReferenceType = "OpeningStock",
                 ReferenceId = null,
                 Notes = "Initial seed stock",
-                CreatedBy = AdminAId,
+                CreatedBy = p.CompanyId == CompanyAId ? AdminAId : AdminBId,
                 CreatedAt = DateTime.UtcNow,
             });
         }

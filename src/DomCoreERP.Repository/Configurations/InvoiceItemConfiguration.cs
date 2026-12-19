@@ -51,7 +51,7 @@ public class InvoiceItemConfiguration : IEntityTypeConfiguration<InvoiceItem>
 
 // FK to Product (composite)
         b.HasOne(x => x.Product)
-            .WithMany()
+            .WithMany(p=>p.InvoiceItems)
             .HasForeignKey(x => new { x.CompanyId, x.ProductId })
             .HasPrincipalKey(p => new { p.CompanyId, p.Id })
             .OnDelete(DeleteBehavior.Restrict);

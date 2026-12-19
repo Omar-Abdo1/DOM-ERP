@@ -33,11 +33,12 @@ public class InvoiceConfiguration : IEntityTypeConfiguration<Invoice>
          .WithMany(c => c.Invoices)
          .HasForeignKey(i => i.CompanyId)
          .OnDelete(DeleteBehavior.Restrict);
-
+        
         b.HasOne(i => i.Customer)
-         .WithMany(c => c.Invoices)
-         .HasForeignKey(i => i.CustomerId)
-         .OnDelete(DeleteBehavior.Restrict);
+            .WithMany(c => c.Invoices)
+            .HasForeignKey(i => new { i.CompanyId, i.CustomerId })
+            .HasPrincipalKey(c => new { c.CompanyId, c.Id })
+            .OnDelete(DeleteBehavior.Restrict);
 
         b.HasOne(i => i.CreatedByUser)
          .WithMany()

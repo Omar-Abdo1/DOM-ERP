@@ -26,7 +26,8 @@ public class InventoryMovementConfiguration : IEntityTypeConfiguration<Inventory
 
         b.HasOne(m => m.Product)
             .WithMany(p => p.InventoryMovements)
-            .HasForeignKey(m => m.ProductId)
+            .HasForeignKey(m => new { m.CompanyId, m.ProductId })
+            .HasPrincipalKey(p => new { p.CompanyId, p.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasOne(m => m.CreatedByUser)

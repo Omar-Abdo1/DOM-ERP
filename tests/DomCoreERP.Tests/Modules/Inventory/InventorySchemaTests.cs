@@ -181,4 +181,16 @@ public class InventorySchemaTests
 
         await Assert.ThrowsAsync<DbUpdateException>(() => db.SaveChangesAsync());
     }
+    [Fact]
+    public async Task StockLevels_HasNoPhysicalXminColumn()
+    {
+        using var scope = _factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<DomCoreContext>();
+        var count = await ScalarAsync(db, @"
+        SELECT COUNT(*) FROM information_schema.columns
+        WHERE table_schema = 'public'
+          AND table_name = 'StockLevels'
+          AND column_name IN ('xmin','RowVersion','Version');");
+        count.Should().Be(0);
+    }
 }
