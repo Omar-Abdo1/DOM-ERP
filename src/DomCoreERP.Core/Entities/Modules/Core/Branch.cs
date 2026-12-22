@@ -1,4 +1,5 @@
 using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities.Modules.HR;
 using DomCoreERP.Core.Entities.Modules.Inventory;
 
 namespace DomCoreERP.Core.Entities.Modules.Core;
@@ -11,4 +12,5 @@ public class Branch : BaseEntity ,ITenantEntity
     public bool IsActive { get; set; } = true;
     
     public ICollection<Warehouse> Warehouses { get; set; } = new List<Warehouse>();
+    public ICollection<Employee> Employees { get; set; } = new List<Employee>();
 }
