@@ -21,19 +21,21 @@ public class CompanyModuleConfiguration : IEntityTypeConfiguration<CompanyModule
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(cm => cm.Module)
-            .WithMany()
+            .WithMany(m => m.CompanyModules)
             .HasForeignKey(cm => cm.ModuleId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasOne<User>()
+        builder.HasOne(cm => cm.EnabledByUser)
             .WithMany()
             .HasForeignKey(cm => cm.EnabledBy)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Restrict)
+            .IsRequired(false);
 
-        builder.HasOne<User>()
+        builder.HasOne(cm => cm.DisabledByUser)
             .WithMany()
             .HasForeignKey(cm => cm.DisabledBy)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Restrict)
+            .IsRequired(false);
 
         builder.HasIndex(cm => new { cm.CompanyId, cm.IsEnabled });
     }

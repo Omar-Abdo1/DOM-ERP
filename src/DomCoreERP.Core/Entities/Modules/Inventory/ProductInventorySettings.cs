@@ -8,4 +8,6 @@ public class ProductInventorySettings : ITenantEntity
     public Guid ProductId { get; set; }
     public decimal MinimumStock { get; set; }
     public decimal ReorderQuantity { get; set; }
+    
+    public Product Product { get; set; } = null!;
 }

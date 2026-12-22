@@ -15,4 +15,9 @@ public class SupplierInvoice : BaseEntity, ITenantEntity
     public SupplierInvoiceStatus Status { get; set; } = SupplierInvoiceStatus.Draft;
     public Guid CreatedBy { get; set; }
     public uint RowVersion { get; set; }
+    
+    public Supplier Supplier { get; set; } = null!;
+    public PurchaseOrder? PurchaseOrder { get; set; }
+    public User CreatedByUser { get; set; } = null!;
+    public ICollection<SupplierPayment> Payments { get; set; } = new List<SupplierPayment>();
 }

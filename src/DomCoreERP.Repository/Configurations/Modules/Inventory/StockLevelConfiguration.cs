@@ -15,16 +15,16 @@ public class StockLevelConfiguration : IEntityTypeConfiguration<StockLevel>
         b.Property(x => x.Quantity).HasPrecision(18, 4).IsRequired();
         b.Property(x => x.RowVersion).IsRowVersion();
 
-        b.HasOne<Warehouse>()
-            .WithMany()
+        b.HasOne(x => x.Warehouse)
+            .WithMany(w => w.StockLevels)
             .HasForeignKey(x => new { x.CompanyId, x.WarehouseId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .HasPrincipalKey(w => new { w.CompanyId, w.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<Product>()
-            .WithMany()
+        b.HasOne(x => x.Product)
+            .WithMany(p => p.StockLevels)
             .HasForeignKey(x => new { x.CompanyId, x.ProductId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .HasPrincipalKey(p => new { p.CompanyId, p.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasIndex(x => new { x.CompanyId, x.ProductId });

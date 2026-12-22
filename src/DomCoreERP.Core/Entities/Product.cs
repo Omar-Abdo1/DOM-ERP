@@ -2,6 +2,9 @@ using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
 
 using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities.Modules.Core;
+using DomCoreERP.Core.Entities.Modules.Inventory;
+using DomCoreERP.Core.Entities.Modules.Purchasing;
 using DomCoreERP.Core.Enums;
 
 namespace DomCoreERP.Core.Entities;
@@ -34,4 +37,11 @@ public class Product : BaseEntity , ITenantEntity
     // Navigation
     public ICollection<InventoryMovement> InventoryMovements { get; set; } = new List<InventoryMovement>();
     public ICollection<InvoiceItem> InvoiceItems { get; set; } = new List<InvoiceItem>();
+    
+    public Category? Category { get; set; }
+    public Unit? Unit { get; set; }
+    public ICollection<StockLevel> StockLevels { get; set; } = new List<StockLevel>();
+    public ProductInventorySettings? InventorySettings { get; set; }
+    public ICollection<PurchaseOrderItem> PurchaseOrderItems { get; set; } = new List<PurchaseOrderItem>();
+    public ICollection<StockTransferItem> StockTransferItems { get; set; } = new List<StockTransferItem>();
 }

@@ -23,8 +23,8 @@ public class WarehouseConfiguration : IEntityTypeConfiguration<Warehouse>
             .HasForeignKey(x => x.CompanyId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<Branch>()
-            .WithMany()
+        b.HasOne(x => x.Branch)
+            .WithMany(b => b.Warehouses)
             .HasForeignKey(x => new { x.CompanyId, x.BranchId })
             .HasPrincipalKey(x => new { x.CompanyId, x.Id })
             .OnDelete(DeleteBehavior.Restrict);

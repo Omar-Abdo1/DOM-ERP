@@ -2,6 +2,8 @@ using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
 
 using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities.Modules.Core;
+using DomCoreERP.Core.Entities.Modules.Sales;
 using DomCoreERP.Core.Enums;
 
 namespace DomCoreERP.Core.Entities;
@@ -43,4 +45,7 @@ public class Invoice : BaseEntity , ITenantEntity
     // Navigation
     public ICollection<InvoiceItem> Items { get; set; } = new List<InvoiceItem>();
     public ICollection<Payment> Payments { get; set; } = new List<Payment>();
+    
+    public Branch? Branch { get; set; }
+    public ICollection<SalesReturn> SalesReturns { get; set; } = new List<SalesReturn>();
 }

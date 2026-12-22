@@ -43,41 +43,41 @@ public class AccountTransactionConfiguration : IEntityTypeConfiguration<AccountT
             .HasForeignKey(x => x.CompanyId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<Branch>()
+        b.HasOne(x => x.Branch)
             .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.BranchId })
             .HasPrincipalKey(x => new { x.CompanyId, x.Id })
             .OnDelete(DeleteBehavior.Restrict)
             .IsRequired(false);
 
-        b.HasOne<Account>()
-            .WithMany()
+        b.HasOne(x => x.Account)
+            .WithMany(a => a.Transactions)
             .HasForeignKey(x => new { x.CompanyId, x.AccountId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .HasPrincipalKey(a => new { a.CompanyId, a.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<FinanceCategory>()
-            .WithMany()
+        b.HasOne(x => x.FinanceCategory)
+            .WithMany(c => c.Transactions)
             .HasForeignKey(x => new { x.CompanyId, x.FinanceCategoryId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .HasPrincipalKey(c => new { c.CompanyId, c.Id })
             .OnDelete(DeleteBehavior.Restrict)
             .IsRequired(false);
 
-        b.HasOne<Payment>()
-            .WithMany()
+        b.HasOne(x => x.SalesPayment)
+            .WithMany(p => p.AccountTransactions)
             .HasForeignKey(x => new { x.CompanyId, x.SalesPaymentId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .HasPrincipalKey(p => new { p.CompanyId, p.Id })
             .OnDelete(DeleteBehavior.Restrict)
             .IsRequired(false);
 
-        b.HasOne<SupplierPayment>()
+        b.HasOne(x => x.SupplierPayment)
             .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.SupplierPaymentId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .HasPrincipalKey(p => new { p.CompanyId, p.Id })
             .OnDelete(DeleteBehavior.Restrict)
             .IsRequired(false);
 
-        b.HasOne<User>()
+        b.HasOne(x => x.CreatedByUser)
             .WithMany()
             .HasForeignKey(x => x.CreatedBy)
             .OnDelete(DeleteBehavior.Restrict);

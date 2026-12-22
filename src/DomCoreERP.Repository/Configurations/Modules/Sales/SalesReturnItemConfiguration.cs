@@ -14,17 +14,17 @@ public class SalesReturnItemConfiguration : IEntityTypeConfiguration<SalesReturn
 
         b.Property(x => x.Quantity).HasPrecision(18, 4).IsRequired();
         b.Property(x => x.Restock).IsRequired();
-
-        b.HasOne<SalesReturn>()
-            .WithMany()
+       
+        b.HasOne(x => x.SalesReturn)
+            .WithMany(r => r.Items)
             .HasForeignKey(x => new { x.CompanyId, x.SalesReturnId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .HasPrincipalKey(r => new { r.CompanyId, r.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<InvoiceItem>()
+        b.HasOne(x => x.InvoiceItem)
             .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.InvoiceItemId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .HasPrincipalKey(i => new { i.CompanyId, i.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasIndex(x => new { x.CompanyId, x.SalesReturnId });

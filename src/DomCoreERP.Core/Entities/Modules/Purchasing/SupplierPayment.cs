@@ -1,4 +1,5 @@
 using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities.Modules.Finance;
 
 namespace DomCoreERP.Core.Entities.Modules.Purchasing;
 
@@ -13,4 +14,8 @@ public class SupplierPayment : BaseEntity, ITenantEntity
     public string? RequestHash { get; set; }
     public Guid CreatedBy { get; set; }
     public uint RowVersion { get; set; }
+    
+    public SupplierInvoice SupplierInvoice { get; set; } = null!;
+    public Account? Account { get; set; }
+    public User CreatedByUser { get; set; } = null!;
 }

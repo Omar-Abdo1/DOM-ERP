@@ -41,16 +41,16 @@ public class InventoryMovementConfiguration : IEntityTypeConfiguration<Inventory
         // "find all movements from invoice X"
         b.HasIndex(m => new { m.ReferenceType, m.ReferenceId });
         
-        b.HasOne<Warehouse>()
+        b.HasOne(m => m.Warehouse)
             .WithMany()
-            .HasForeignKey(x => new { x.CompanyId, x.WarehouseId })
+            .HasForeignKey(m => new { m.CompanyId, m.WarehouseId })
             .HasPrincipalKey(x => new { x.CompanyId, x.Id })
             .OnDelete(DeleteBehavior.Restrict)
             .IsRequired(false);
 
-        b.HasOne<Branch>()
+        b.HasOne(m => m.Branch)
             .WithMany()
-            .HasForeignKey(x => new { x.CompanyId, x.BranchId })
+            .HasForeignKey(m => new { m.CompanyId, m.BranchId })
             .HasPrincipalKey(x => new { x.CompanyId, x.Id })
             .OnDelete(DeleteBehavior.Restrict)
             .IsRequired(false);

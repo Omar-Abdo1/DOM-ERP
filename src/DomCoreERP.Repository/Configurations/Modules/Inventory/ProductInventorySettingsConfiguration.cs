@@ -14,10 +14,10 @@ public class ProductInventorySettingsConfiguration : IEntityTypeConfiguration<Pr
         b.Property(x => x.MinimumStock).HasPrecision(18, 4).IsRequired();
         b.Property(x => x.ReorderQuantity).HasPrecision(18, 4).IsRequired();
 
-        b.HasOne<Product>()
-            .WithOne()
+        b.HasOne(x => x.Product)
+            .WithOne(p => p.InventorySettings)
             .HasForeignKey<ProductInventorySettings>(x => new { x.CompanyId, x.ProductId })
-            .HasPrincipalKey<Product>(x => new { x.CompanyId, x.Id })
+            .HasPrincipalKey<Product>(p => new { p.CompanyId, p.Id })
             .OnDelete(DeleteBehavior.Restrict);
     }
 }

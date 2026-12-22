@@ -17,16 +17,16 @@ public class UserCompanyRoleBranchConfiguration : IEntityTypeConfiguration<UserC
             .HasForeignKey(x => x.CompanyId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<UserCompanyRole>()
-            .WithMany()
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id }) // <-- ADD THIS
+        b.HasOne(x => x.UserCompanyRole)
+            .WithMany(r => r.Branches)
             .HasForeignKey(x => new { x.CompanyId, x.UserCompanyRoleId })
+            .HasPrincipalKey(r => new { r.CompanyId, r.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<Branch>()
+        b.HasOne(x => x.Branch)
             .WithMany()
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id }) // <-- ADD THIS
             .HasForeignKey(x => new { x.CompanyId, x.BranchId })
+            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasIndex(x => new { x.CompanyId, x.BranchId });

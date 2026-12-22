@@ -10,4 +10,8 @@ public class UserCompanyRole : BaseEntity , ITenantEntity
     public Guid CompanyRoleId { get; set; }
     public CompanyRoleScope ScopeType { get; set; }
     public bool IsActive { get; set; } = true;
+    
+    public User User { get; set; } = null!;
+    public CompanyRole CompanyRole { get; set; } = null!;
+    public ICollection<UserCompanyRoleBranch> Branches { get; set; } = new List<UserCompanyRoleBranch>();
 }

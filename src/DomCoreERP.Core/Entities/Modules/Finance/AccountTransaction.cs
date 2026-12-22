@@ -1,4 +1,6 @@
 using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities.Modules.Core;
+using DomCoreERP.Core.Entities.Modules.Purchasing;
 using DomCoreERP.Core.Enums;
 
 namespace DomCoreERP.Core.Entities.Modules.Finance;
@@ -16,4 +18,11 @@ public class AccountTransaction : BaseEntity, ITenantEntity
     public DateTime TransactionDate { get; set; }
     public string? Description { get; set; }
     public Guid CreatedBy { get; set; }
+    
+    public Branch? Branch { get; set; }
+    public Account Account { get; set; } = null!;
+    public FinanceCategory? FinanceCategory { get; set; }
+    public Payment? SalesPayment { get; set; }
+    public SupplierPayment? SupplierPayment { get; set; }
+    public User CreatedByUser { get; set; } = null!;
 }

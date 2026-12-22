@@ -22,11 +22,11 @@ public class CompanyModuleEventConfiguration : IEntityTypeConfiguration<CompanyM
             .OnDelete(DeleteBehavior.Restrict);
 
         builder.HasOne(e => e.Module)
-            .WithMany()
+            .WithMany(m => m.Events)
             .HasForeignKey(e => e.ModuleId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        builder.HasOne<User>()
+        builder.HasOne(e => e.ByUser)
             .WithMany()
             .HasForeignKey(e => e.By)
             .OnDelete(DeleteBehavior.Restrict);

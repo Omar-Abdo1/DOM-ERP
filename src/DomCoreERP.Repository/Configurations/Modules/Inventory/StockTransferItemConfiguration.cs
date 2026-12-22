@@ -14,16 +14,16 @@ public class StockTransferItemConfiguration : IEntityTypeConfiguration<StockTran
 
         b.Property(x => x.Quantity).HasPrecision(18, 4).IsRequired();
 
-        b.HasOne<StockTransfer>()
-            .WithMany()
+        b.HasOne(x => x.StockTransfer)
+            .WithMany(t => t.Items)
             .HasForeignKey(x => new { x.CompanyId, x.StockTransferId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .HasPrincipalKey(t => new { t.CompanyId, t.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<Product>()
-            .WithMany()
+        b.HasOne(x => x.Product)
+            .WithMany(p => p.StockTransferItems)
             .HasForeignKey(x => new { x.CompanyId, x.ProductId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .HasPrincipalKey(p => new { p.CompanyId, p.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasIndex(x => new { x.CompanyId, x.StockTransferId });

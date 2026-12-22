@@ -2,6 +2,8 @@ using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
 
 using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities.Modules.Core;
+using DomCoreERP.Core.Entities.Modules.Finance;
 using DomCoreERP.Core.Enums;
 
 namespace DomCoreERP.Core.Entities;
@@ -31,5 +33,9 @@ public class Payment : BaseEntity , ITenantEntity
     public PaymentKind Kind { get; set; } = PaymentKind.Receipt;
     public string? IdempotencyKey { get; set; }
     public string? RequestHash { get; set; }
-    public Guid? AccountId { get; set; } // no FK until Phase 4
+    public Guid? AccountId { get; set; } 
+    
+    public Branch? Branch { get; set; }
+    public Account? Account { get; set; }
+    public ICollection<AccountTransaction> AccountTransactions { get; set; } = new List<AccountTransaction>();
 }

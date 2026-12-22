@@ -22,27 +22,28 @@ public class SalesReturnConfiguration : IEntityTypeConfiguration<SalesReturn>
             .HasForeignKey(x => x.CompanyId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<Branch>()
+        b.HasOne(x => x.Branch)
             .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.BranchId })
             .HasPrincipalKey(x => new { x.CompanyId, x.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<Invoice>()
-            .WithMany()
+        b.HasOne(x => x.Invoice)
+            .WithMany(i => i.SalesReturns)
             .HasForeignKey(x => new { x.CompanyId, x.InvoiceId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .HasPrincipalKey(i => new { i.CompanyId, i.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<User>()
+        b.HasOne(x => x.RequestedByUser)
             .WithMany()
             .HasForeignKey(x => x.RequestedBy)
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<User>()
+        b.HasOne(x => x.ApprovedByUser)
             .WithMany()
             .HasForeignKey(x => x.ApprovedBy)
-            .OnDelete(DeleteBehavior.Restrict);
+            .OnDelete(DeleteBehavior.Restrict)
+            .IsRequired(false);
 
         b.HasAlternateKey(x => new { x.CompanyId, x.Id });
         b.HasIndex(x => new { x.CompanyId, x.Number }).IsUnique();

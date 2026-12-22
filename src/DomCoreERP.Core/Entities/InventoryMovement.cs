@@ -1,4 +1,6 @@
 using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities.Modules.Core;
+using DomCoreERP.Core.Entities.Modules.Inventory;
 using DomCoreERP.Core.Enums;
 
 namespace DomCoreERP.Core.Entities;
@@ -26,4 +28,7 @@ public class InventoryMovement : BaseEntity , ITenantEntity
     
     public Guid? WarehouseId { get; set; }
     public Guid? BranchId { get; set; }
+    
+    public Warehouse? Warehouse { get; set; }
+    public Branch? Branch { get; set; }
 }

@@ -9,4 +9,7 @@ public class StockLevel : ITenantEntity
     public Guid ProductId { get; set; }
     public decimal Quantity { get; set; }
     public uint RowVersion { get; set; }
+    
+    public Warehouse Warehouse { get; set; } = null!;
+    public Product Product { get; set; } = null!;
 }

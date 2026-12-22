@@ -30,16 +30,16 @@ public class PurchaseOrderItemConfiguration : IEntityTypeConfiguration<PurchaseO
             .HasForeignKey(x => x.CompanyId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<PurchaseOrder>()
-            .WithMany()
+        b.HasOne(x => x.PurchaseOrder)
+            .WithMany(p => p.Items)
             .HasForeignKey(x => new { x.CompanyId, x.PurchaseOrderId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .HasPrincipalKey(p => new { p.CompanyId, p.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<Product>()
-            .WithMany()
+        b.HasOne(x => x.Product)
+            .WithMany(p => p.PurchaseOrderItems)
             .HasForeignKey(x => new { x.CompanyId, x.ProductId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .HasPrincipalKey(p => new { p.CompanyId, p.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasAlternateKey(x => new { x.CompanyId, x.Id });

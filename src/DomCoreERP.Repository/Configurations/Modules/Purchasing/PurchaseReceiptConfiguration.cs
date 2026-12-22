@@ -20,19 +20,19 @@ public class PurchaseReceiptConfiguration : IEntityTypeConfiguration<PurchaseRec
             .HasForeignKey(x => x.CompanyId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<PurchaseOrder>()
-            .WithMany()
+        b.HasOne(x => x.PurchaseOrder)
+            .WithMany(p => p.Receipts)
             .HasForeignKey(x => new { x.CompanyId, x.PurchaseOrderId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .HasPrincipalKey(p => new { p.CompanyId, p.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<Warehouse>()
+        b.HasOne(x => x.Warehouse)
             .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.WarehouseId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .HasPrincipalKey(w => new { w.CompanyId, w.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<User>()
+        b.HasOne(x => x.ReceivedByUser)
             .WithMany()
             .HasForeignKey(x => x.ReceivedBy)
             .OnDelete(DeleteBehavior.Restrict);

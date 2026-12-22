@@ -13,4 +13,6 @@ public class CompanyModuleEvent : BaseEntity
 
     public Company Company { get; set; } = null!;
     public Module Module { get; set; } = null!;
+    
+    public User ByUser { get; set; } = null!;
 }

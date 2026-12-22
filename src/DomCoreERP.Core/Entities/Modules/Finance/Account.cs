@@ -11,4 +11,6 @@ public class Account : BaseEntity, ITenantEntity
     public decimal OpeningBalance { get; set; }
     public bool IsActive { get; set; } = true;
     public uint RowVersion { get; set; }
+    
+    public ICollection<AccountTransaction> Transactions { get; set; } = new List<AccountTransaction>();
 }

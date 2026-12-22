@@ -50,17 +50,17 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
             .HasDefaultValueSql("'Stock'")
             .IsRequired();
 
-        b.HasOne<Category>()
-            .WithMany()
-            .HasForeignKey(x => new { x.CompanyId, x.CategoryId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+        b.HasOne(p => p.Category)
+            .WithMany(c => c.Products)
+            .HasForeignKey(p => new { p.CompanyId, p.CategoryId })
+            .HasPrincipalKey(c => new { c.CompanyId, c.Id })
             .OnDelete(DeleteBehavior.Restrict)
             .IsRequired(false);
 
-        b.HasOne<Unit>()
-            .WithMany()
-            .HasForeignKey(x => new { x.CompanyId, x.UnitId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+        b.HasOne(p => p.Unit)
+            .WithMany(u => u.Products)
+            .HasForeignKey(p => new { p.CompanyId, p.UnitId })
+            .HasPrincipalKey(u => new { u.CompanyId, u.Id })
             .OnDelete(DeleteBehavior.Restrict)
             .IsRequired(false);
 

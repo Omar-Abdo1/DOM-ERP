@@ -10,4 +10,7 @@ public class Supplier : BaseEntity, ITenantEntity
     public string? Phone { get; set; }
     public string? TaxNumber { get; set; }
     public bool IsActive { get; set; } = true;
+    
+    public ICollection<PurchaseOrder> PurchaseOrders { get; set; } = new List<PurchaseOrder>();
+    public ICollection<SupplierInvoice> SupplierInvoices { get; set; } = new List<SupplierInvoice>();
 }

@@ -13,4 +13,7 @@ public class CompanyModule
 
     public Company Company { get; set; } = null!;
     public Module Module { get; set; } = null!;
+    
+    public User? EnabledByUser { get; set; }
+    public User? DisabledByUser { get; set; }
 }

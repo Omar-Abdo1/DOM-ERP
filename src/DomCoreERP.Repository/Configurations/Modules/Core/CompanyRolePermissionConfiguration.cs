@@ -19,10 +19,10 @@ public class CompanyRolePermissionConfiguration : IEntityTypeConfiguration<Compa
             .HasForeignKey(x => x.CompanyId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<CompanyRole>()
-            .WithMany()
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id }) // <-- ADD THIS
+        b.HasOne(x => x.CompanyRole)
+            .WithMany(r => r.Permissions)
             .HasForeignKey(x => new { x.CompanyId, x.CompanyRoleId })
+            .HasPrincipalKey(r => new { r.CompanyId, r.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasIndex(x => new { x.CompanyId, x.CompanyRoleId });

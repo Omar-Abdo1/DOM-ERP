@@ -21,13 +21,13 @@ public class PurchaseReturnConfiguration : IEntityTypeConfiguration<PurchaseRetu
             .HasForeignKey(x => x.CompanyId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<PurchaseReceipt>()
-            .WithMany()
+        b.HasOne(x => x.PurchaseReceipt)
+            .WithMany(r => r.Returns)
             .HasForeignKey(x => new { x.CompanyId, x.PurchaseReceiptId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .HasPrincipalKey(r => new { r.CompanyId, r.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<User>()
+        b.HasOne(x => x.CreatedByUser)
             .WithMany()
             .HasForeignKey(x => x.CreatedBy)
             .OnDelete(DeleteBehavior.Restrict);

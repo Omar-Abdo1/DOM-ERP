@@ -21,25 +21,25 @@ public class StockTransferConfiguration : IEntityTypeConfiguration<StockTransfer
             .HasForeignKey(x => x.CompanyId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<Branch>()
+        b.HasOne(x => x.Branch)
             .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.BranchId })
             .HasPrincipalKey(x => new { x.CompanyId, x.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<Warehouse>()
+        b.HasOne(x => x.FromWarehouse)
             .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.FromWarehouseId })
             .HasPrincipalKey(x => new { x.CompanyId, x.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<Warehouse>()
+        b.HasOne(x => x.ToWarehouse)
             .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.ToWarehouseId })
             .HasPrincipalKey(x => new { x.CompanyId, x.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<User>()
+        b.HasOne(x => x.CreatedByUser)
             .WithMany()
             .HasForeignKey(x => x.CreatedBy)
             .OnDelete(DeleteBehavior.Restrict);

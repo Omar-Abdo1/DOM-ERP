@@ -29,20 +29,20 @@ public class SupplierInvoiceConfiguration : IEntityTypeConfiguration<SupplierInv
             .HasForeignKey(x => x.CompanyId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<Supplier>()
-            .WithMany()
+        b.HasOne(x => x.Supplier)
+            .WithMany(s => s.SupplierInvoices)
             .HasForeignKey(x => new { x.CompanyId, x.SupplierId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id })
+            .HasPrincipalKey(s => new { s.CompanyId, s.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<PurchaseOrder>()
-            .WithMany()
+        b.HasOne(x => x.PurchaseOrder)
+            .WithMany(p => p.SupplierInvoices)
             .HasForeignKey(x => new { x.CompanyId, x.PurchaseOrderId, x.SupplierId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id, x.SupplierId })
+            .HasPrincipalKey(p => new { p.CompanyId, p.Id, p.SupplierId })
             .OnDelete(DeleteBehavior.Restrict)
             .IsRequired(false);
 
-        b.HasOne<User>()
+        b.HasOne(x => x.CreatedByUser)
             .WithMany()
             .HasForeignKey(x => x.CreatedBy)
             .OnDelete(DeleteBehavior.Restrict);

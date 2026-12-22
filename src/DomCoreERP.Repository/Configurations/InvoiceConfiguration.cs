@@ -71,9 +71,9 @@ public class InvoiceConfiguration : IEntityTypeConfiguration<Invoice>
             .HasDefaultValueSql("'Legacy'")
             .IsRequired();
 
-        b.HasOne<Branch>()
+        b.HasOne(i => i.Branch)
             .WithMany()
-            .HasForeignKey(x => new { x.CompanyId, x.BranchId })
+            .HasForeignKey(i => new { i.CompanyId, i.BranchId })
             .HasPrincipalKey(x => new { x.CompanyId, x.Id })
             .OnDelete(DeleteBehavior.Restrict)
             .IsRequired(false);

@@ -24,16 +24,16 @@ public class PurchaseReceiptItemConfiguration : IEntityTypeConfiguration<Purchas
             .HasForeignKey(x => x.CompanyId)
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<PurchaseReceipt>()
-            .WithMany()
+        b.HasOne(x => x.PurchaseReceipt)
+            .WithMany(r => r.Items)
             .HasForeignKey(x => new { x.CompanyId, x.PurchaseReceiptId, x.PurchaseOrderId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.Id, x.PurchaseOrderId })
+            .HasPrincipalKey(r => new { r.CompanyId, r.Id, r.PurchaseOrderId })
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne<PurchaseOrderItem>()
-            .WithMany()
+        b.HasOne(x => x.PurchaseOrderItem)
+            .WithMany(i => i.ReceiptItems)
             .HasForeignKey(x => new { x.CompanyId, x.PurchaseOrderId, x.PurchaseOrderItemId })
-            .HasPrincipalKey(x => new { x.CompanyId, x.PurchaseOrderId, x.Id })
+            .HasPrincipalKey(i => new { i.CompanyId, i.PurchaseOrderId, i.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasAlternateKey(x => new { x.CompanyId, x.Id });
