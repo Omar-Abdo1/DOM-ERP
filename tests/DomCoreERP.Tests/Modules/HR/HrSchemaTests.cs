@@ -2,7 +2,6 @@ using System.Data;
 
 using DomCoreERP.Core.Entities;
 using DomCoreERP.Core.Entities.Core;
-using DomCoreERP.Core.Entities.Modules.Core;
 using DomCoreERP.Core.Entities.Modules.HR;
 using DomCoreERP.Core.Enums;
 using DomCoreERP.Repository;

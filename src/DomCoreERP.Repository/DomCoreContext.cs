@@ -2,8 +2,10 @@ using System.Linq.Expressions;
 using System.Reflection;
 using DomCoreERP.Core.Entities;
 using DomCoreERP.Core.Entities.Core;
-using DomCoreERP.Core.Entities.Modules.Core;
+using DomCoreERP.Core.Entities.Modules;
+using DomCoreERP.Core.Entities.Modules.CRM;
 using DomCoreERP.Core.Entities.Modules.Finance;
+using DomCoreERP.Core.Entities.Modules.HR;
 using DomCoreERP.Core.Entities.Modules.Inventory;
 using DomCoreERP.Core.Entities.Modules.Purchasing;
 using DomCoreERP.Core.Entities.Modules.Sales;
@@ -13,7 +15,7 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Query;
 
-using Module = DomCoreERP.Core.Entities.Modules.Core.Module;
+using Module = DomCoreERP.Core.Entities.Core.Module;
 
 namespace DomCoreERP.Repository;
 
@@ -128,5 +130,19 @@ public class DomCoreContext : IdentityDbContext<User, IdentityRole<Guid>, Guid>
     public DbSet<Account> Accounts => Set<Account>();
     public DbSet<FinanceCategory> FinanceCategories => Set<FinanceCategory>();
     public DbSet<AccountTransaction> AccountTransactions => Set<AccountTransaction>();
+   
+    // Phase 4 — CRM
+    public DbSet<Lead> Leads => Set<Lead>();
+    public DbSet<Opportunity> Opportunities => Set<Opportunity>();
+    public DbSet<Interaction> Interactions => Set<Interaction>();
+    public DbSet<FollowUp> FollowUps => Set<FollowUp>();
+// Phase 4 — HR
+    public DbSet<Department> Departments => Set<Department>();
+    public DbSet<Position> Positions => Set<Position>();
+    public DbSet<Employee> Employees => Set<Employee>();
+    public DbSet<AttendanceRecord> AttendanceRecords => Set<AttendanceRecord>();
+    public DbSet<LeaveType> LeaveTypes => Set<LeaveType>();
+    public DbSet<LeaveRequest> LeaveRequests => Set<LeaveRequest>();
+    public DbSet<LeaveBalance> LeaveBalances => Set<LeaveBalance>();
     
 }

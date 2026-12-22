@@ -1,6 +1,5 @@
 using System.Text.Json;
 using DomCoreERP.Core.Entities.Core;
-using DomCoreERP.Core.Entities.Modules.Core;
 using DomCoreERP.Core.Enums;
 
 namespace DomCoreERP.Core.Entities.Modules.HR;
