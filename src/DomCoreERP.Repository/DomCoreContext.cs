@@ -3,7 +3,9 @@ using System.Reflection;
 using DomCoreERP.Core.Entities;
 using DomCoreERP.Core.Entities.Core;
 using DomCoreERP.Core.Entities.Modules.Core;
+using DomCoreERP.Core.Entities.Modules.Finance;
 using DomCoreERP.Core.Entities.Modules.Inventory;
+using DomCoreERP.Core.Entities.Modules.Purchasing;
 using DomCoreERP.Core.Entities.Modules.Sales;
 
 using Microsoft.AspNetCore.Identity;
@@ -85,12 +87,12 @@ public class DomCoreContext : IdentityDbContext<User, IdentityRole<Guid>, Guid>
     public DbSet<InventoryMovement> InventoryMovements => Set<InventoryMovement>();
     public DbSet<ActivityLog> ActivityLogs => Set<ActivityLog>();
     
-    //phase 1
+    //phase 0
     public DbSet<Module> Modules => Set<Module>();
     public DbSet<CompanyModule> CompanyModules => Set<CompanyModule>();
     public DbSet<CompanyModuleEvent> CompanyModuleEvents =>  Set<CompanyModuleEvent>();
     
-    //phase 2
+    //phase 1
     public DbSet<CompanySettings> CompanySettings => Set<CompanySettings>();
     public DbSet<Branch> Branches => Set<Branch>();
     public DbSet<CompanyRole> CompanyRoles => Set<CompanyRole>();
@@ -102,7 +104,7 @@ public class DomCoreContext : IdentityDbContext<User, IdentityRole<Guid>, Guid>
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<Unit> Units => Set<Unit>();
     
-    //phase 3
+    //phase 2
     public DbSet<Warehouse> Warehouses => Set<Warehouse>();
     public DbSet<StockLevel> StockLevels => Set<StockLevel>();
     public DbSet<StockTransfer> StockTransfers => Set<StockTransfer>();
@@ -110,5 +112,21 @@ public class DomCoreContext : IdentityDbContext<User, IdentityRole<Guid>, Guid>
     public DbSet<ProductInventorySettings> ProductInventorySettings => Set<ProductInventorySettings>();
     public DbSet<SalesReturn> SalesReturns => Set<SalesReturn>();
     public DbSet<SalesReturnItem> SalesReturnItems => Set<SalesReturnItem>();
+    
+    // Phase 3 — Purchasing
+    public DbSet<Supplier> Suppliers => Set<Supplier>();
+    public DbSet<PurchaseOrder> PurchaseOrders => Set<PurchaseOrder>();
+    public DbSet<PurchaseOrderItem> PurchaseOrderItems => Set<PurchaseOrderItem>();
+    public DbSet<PurchaseReceipt> PurchaseReceipts => Set<PurchaseReceipt>();
+    public DbSet<PurchaseReceiptItem> PurchaseReceiptItems => Set<PurchaseReceiptItem>();
+    public DbSet<SupplierInvoice> SupplierInvoices => Set<SupplierInvoice>();
+    public DbSet<SupplierPayment> SupplierPayments => Set<SupplierPayment>();
+    public DbSet<PurchaseReturn> PurchaseReturns => Set<PurchaseReturn>();
+    public DbSet<PurchaseReturnItem> PurchaseReturnItems => Set<PurchaseReturnItem>();
+
+// Phase 3 — Finance
+    public DbSet<Account> Accounts => Set<Account>();
+    public DbSet<FinanceCategory> FinanceCategories => Set<FinanceCategory>();
+    public DbSet<AccountTransaction> AccountTransactions => Set<AccountTransaction>();
     
 }

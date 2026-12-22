@@ -1,5 +1,6 @@
 using DomCoreERP.Core.Entities;
 using DomCoreERP.Core.Entities.Modules.Core;
+using DomCoreERP.Core.Entities.Modules.Finance;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -58,5 +59,19 @@ public class PaymentConfiguration : IEntityTypeConfiguration<Payment>
         b.HasIndex(x => new { x.CompanyId, x.IdempotencyKey })
             .IsUnique()
             .HasFilter("\"IdempotencyKey\" IS NOT NULL");
+        
+        // Required as principal key for AccountTransactions.(CompanyId, SalesPaymentId)
+        b.HasAlternateKey(p => new { p.CompanyId, p.Id });
+
+//Payments.AccountId -> Accounts(CompanyId, Id), nullable, no Finance dependency
+        b.HasOne<Account>()
+            .WithMany()
+            .HasForeignKey(p => new { p.CompanyId, p.AccountId })
+            .HasPrincipalKey(a => new { a.CompanyId, a.Id })
+            .OnDelete(DeleteBehavior.Restrict)
+            .IsRequired(false);
+
+        b.HasIndex(p => new { p.CompanyId, p.AccountId });
+        
     }
 }
