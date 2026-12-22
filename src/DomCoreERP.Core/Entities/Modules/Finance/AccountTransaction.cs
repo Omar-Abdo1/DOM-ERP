@@ -1,6 +1,7 @@
 using DomCoreERP.Core.Entities.Core;
-using DomCoreERP.Core.Entities.Modules.Core;
+using DomCoreERP.Core.Entities.Core;
 using DomCoreERP.Core.Entities.Modules.Purchasing;
+using DomCoreERP.Core.Entities.Modules.Sales;
 using DomCoreERP.Core.Enums;
 
 namespace DomCoreERP.Core.Entities.Modules.Finance;

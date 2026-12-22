@@ -1,4 +1,4 @@
-using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities.Core;
 using DomCoreERP.Core.Entities.Modules.Inventory;
 using DomCoreERP.Core.Entities.Modules.Purchasing;
 using Microsoft.EntityFrameworkCore;

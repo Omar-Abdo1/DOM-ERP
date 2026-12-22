@@ -1,6 +1,6 @@
 using DomCoreERP.Core;
 using DomCoreERP.Core.DTOS.ActivityLogs;
-using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities.Core;
 using DomCoreERP.Core.Extensions;
 using DomCoreERP.Core.Pagination;
 using DomCoreERP.Core.Services;
