@@ -3,7 +3,7 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 using DomCoreERP.Core.Config;
-using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities.Core;
 using DomCoreERP.Core.Services;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;

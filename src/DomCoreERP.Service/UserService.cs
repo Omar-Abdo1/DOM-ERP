@@ -1,7 +1,7 @@
 using DomCoreERP.Core;
 using DomCoreERP.Core.Constants;
 using DomCoreERP.Core.DTOS.Users;
-using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities.Core;
 using DomCoreERP.Core.Exception;
 using DomCoreERP.Core.Extensions;
 using DomCoreERP.Core.Pagination;

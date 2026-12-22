@@ -1,6 +1,6 @@
 using System.Net.Http.Json;
 using DomCoreERP.Core.DTOS.Products;
-using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities.Core;
 using DomCoreERP.Repository;
 using DomCoreERP.Tests.Fixture;
 using DomCoreERP.Tests.Helpers;

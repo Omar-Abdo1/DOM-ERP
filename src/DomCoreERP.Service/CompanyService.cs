@@ -1,7 +1,7 @@
 using DomCoreERP.Core;
 using DomCoreERP.Core.Constants;
 using DomCoreERP.Core.DTOS.Companies;
-using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities.Core;
 using DomCoreERP.Core.Enums;
 using DomCoreERP.Core.Exception;
 using DomCoreERP.Core.Extensions;

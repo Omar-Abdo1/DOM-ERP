@@ -1,19 +1,15 @@
 using System.Linq.Expressions;
 using System.Reflection;
-using DomCoreERP.Core.Entities;
 using DomCoreERP.Core.Entities.Core;
-using DomCoreERP.Core.Entities.Modules.Core;
 using DomCoreERP.Core.Entities.Modules.Finance;
 using DomCoreERP.Core.Entities.Modules.Inventory;
 using DomCoreERP.Core.Entities.Modules.Purchasing;
 using DomCoreERP.Core.Entities.Modules.Sales;
-
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Query;
-
-using Module = DomCoreERP.Core.Entities.Modules.Core.Module;
+using Module = DomCoreERP.Core.Entities.Core.Module;
 
 namespace DomCoreERP.Repository;
 

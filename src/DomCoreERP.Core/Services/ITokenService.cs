@@ -1,4 +1,4 @@
-using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities.Core;
 
 namespace DomCoreERP.Core.Services;
 
