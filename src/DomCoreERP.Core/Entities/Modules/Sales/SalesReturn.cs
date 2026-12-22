@@ -1,5 +1,5 @@
 using DomCoreERP.Core.Entities.Core;
-using DomCoreERP.Core.Entities.Modules.Core;
+using DomCoreERP.Core.Entities.Core;
 using DomCoreERP.Core.Enums;
 
 namespace DomCoreERP.Core.Entities.Modules.Sales;

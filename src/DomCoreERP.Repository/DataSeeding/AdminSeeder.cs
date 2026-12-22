@@ -1,6 +1,6 @@
 using DomCoreERP.Core.Config;
 using DomCoreERP.Core.Constants;
-using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities.Core;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;

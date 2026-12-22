@@ -1,7 +1,9 @@
 using DomCoreERP.Core;
 using DomCoreERP.Core.Constants;
 using DomCoreERP.Core.DTOS.Invoices;
-using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities.Modules.Inventory;
+using DomCoreERP.Core.Entities.Modules.Sales;
 using DomCoreERP.Core.Enums;
 using DomCoreERP.Core.Exception;
 using DomCoreERP.Core.Extensions;

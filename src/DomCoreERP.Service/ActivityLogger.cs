@@ -1,5 +1,5 @@
 using DomCoreERP.Core;
-using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities.Core;
 using DomCoreERP.Core.Services;
 
 
