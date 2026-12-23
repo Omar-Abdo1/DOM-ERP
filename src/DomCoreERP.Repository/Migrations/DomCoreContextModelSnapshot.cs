@@ -74,7 +74,7 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("EntityType", "EntityId");
 
-                    b.ToTable("ActivityLogs");
+                    b.ToTable("ActivityLogs", (string)null);
                 });
 
             modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Branch", b =>
@@ -212,7 +212,7 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("Status");
 
-                    b.ToTable("Companies");
+                    b.ToTable("Companies", (string)null);
                 });
 
             modelBuilder.Entity("DomCoreERP.Core.Entities.Core.CompanyModule", b =>
@@ -528,7 +528,7 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("CompanyId", "Phone");
 
-                    b.ToTable("Customers");
+                    b.ToTable("Customers", (string)null);
                 });
 
             modelBuilder.Entity("DomCoreERP.Core.Entities.Core.DocumentSequence", b =>
@@ -681,7 +681,7 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("CompanyId", "UnitId");
 
-                    b.ToTable("Products");
+                    b.ToTable("Products", (string)null);
                 });
 
             modelBuilder.Entity("DomCoreERP.Core.Entities.Core.RefreshToken", b =>
@@ -729,7 +729,7 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("RefreshTokens");
+                    b.ToTable("RefreshTokens", (string)null);
                 });
 
             modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Unit", b =>
@@ -1749,7 +1749,7 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("ReferenceType", "ReferenceId");
 
-                    b.ToTable("InventoryMovements");
+                    b.ToTable("InventoryMovements", (string)null);
                 });
 
             modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Inventory.ProductInventorySettings", b =>
@@ -2532,7 +2532,7 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("CompanyId", "Status");
 
-                    b.ToTable("Invoices");
+                    b.ToTable("Invoices", (string)null);
                 });
 
             modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Sales.InvoiceItem", b =>
@@ -2616,7 +2616,7 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("CompanyId", "ProductId");
 
-                    b.ToTable("InvoiceItems");
+                    b.ToTable("InvoiceItems", (string)null);
                 });
 
             modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Sales.Payment", b =>
@@ -2708,7 +2708,7 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("CompanyId", "PaymentDate");
 
-                    b.ToTable("Payments");
+                    b.ToTable("Payments", (string)null);
                 });
 
             modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Sales.SalesReturn", b =>
