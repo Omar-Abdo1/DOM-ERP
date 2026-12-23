@@ -4,13 +4,13 @@ services:
     container_name: domerp-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: postgres      
-      POSTGRES_PASSWORD: DomCore!123 
-      POSTGRES_DB: domerp           
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: DomCore!123
+      POSTGRES_DB: DOM-ERP
     ports:
       - "5432:5432"
     volumes:
-      - domerp_pgdata:/var/lib/postgresql/data
+      - domerp_pgdata:/var/lib/postgresql
 
 volumes:
   domerp_pgdata:

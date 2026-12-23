@@ -1,4 +1,4 @@
-# DomCoreERP — Backend MVP
+# DomCoreERP — Backend 
 
 A lightweight multi-tenant ERP backend for **DOM CORE agency**, built with ASP.NET Core 9 and Clean/Onion architecture.
 
