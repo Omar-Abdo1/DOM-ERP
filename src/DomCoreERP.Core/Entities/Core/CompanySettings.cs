@@ -1,5 +1,4 @@
 using DomCoreERP.Core.Entities.Core;
-using DomCoreERP.Core.Entities.Core;
 
 namespace DomCoreERP.Core.Entities.Core;
 

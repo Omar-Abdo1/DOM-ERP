@@ -3,7 +3,7 @@ using DomCoreERP.Core.DTOS.ActivityLogs;
 using DomCoreERP.Core.DTOS.Invoices;
 using DomCoreERP.Core.DTOS.Products;
 using DomCoreERP.Core.Entities.Core;
-using DomCoreERP.Core.Entities.Modules.Sales;
+using DomCoreERP.ModulesEntities.Sales;
 using DomCoreERP.Core.Enums;
 using DomCoreERP.Core.Exception;
 using DomCoreERP.Core.Services;

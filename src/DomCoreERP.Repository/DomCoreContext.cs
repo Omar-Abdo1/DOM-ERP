@@ -41,6 +41,10 @@ public class DomCoreContext : IdentityDbContext<User, IdentityRole<Guid>, Guid>
         
         builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
+        // apply modules configuration
+        builder.ApplyConfigurationsFromAssembly(typeof(AccountConfiguration).Assembly);
+
+
         builder.Entity<User>().ToTable("Users");
         builder.Entity<IdentityRole<Guid>>().ToTable("Roles");
         builder.Entity<IdentityUserRole<Guid>>().ToTable("UserRoles");
@@ -54,7 +58,7 @@ public class DomCoreContext : IdentityDbContext<User, IdentityRole<Guid>, Guid>
             (_currentUser.IsSuperAdmin && _currentUser.ResolvedCompanyId == null) ||
             EF.Property<Guid>(e, nameof(ITenantEntity.CompanyId)) == (_currentUser.ResolvedCompanyId ?? _currentUser.CompanyId);
 
-           // Apply it to every entity implementing ITenantEntity
+        // Apply it to every entity implementing ITenantEntity
         foreach (var entityType in builder.Model.GetEntityTypes())
         {
             if (typeof(ITenantEntity).IsAssignableFrom(entityType.ClrType))

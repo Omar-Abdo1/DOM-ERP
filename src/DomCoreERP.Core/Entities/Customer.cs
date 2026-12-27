@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-using DomCoreERP.Core.Entities.Modules.Sales;
+using DomCoreERP.ModulesEntities.Sales;
 
 namespace DomCoreERP.Core.Entities;
 

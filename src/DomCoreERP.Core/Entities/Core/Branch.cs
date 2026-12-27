@@ -1,6 +1,6 @@
 using DomCoreERP.Core.Entities.Core;
-using DomCoreERP.Core.Entities.Modules.HR;
-using DomCoreERP.Core.Entities.Modules.Inventory;
+using DomCoreERP.ModulesEntities.HR;
+using DomCoreERP.ModulesEntities.Inventory;
 
 namespace DomCoreERP.Core.Entities.Core;
 

@@ -1,8 +1,8 @@
 using System.Text.Json;
 
 using DomCoreERP.Core.Entities.Core;
-using DomCoreERP.Core.Entities.Modules.Inventory;
-using DomCoreERP.Core.Entities.Modules.Sales;
+using DomCoreERP.ModulesEntities.Inventory;
+using DomCoreERP.ModulesEntities.Sales;
 using DomCoreERP.Core.Enums;
 
 namespace DomCoreERP.Core.Entities.Core;
