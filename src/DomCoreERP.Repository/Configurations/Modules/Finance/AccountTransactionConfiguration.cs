@@ -1,5 +1,4 @@
 using DomCoreERP.Core.Entities.Core;
-using DomCoreERP.Core.Entities.Core;
 using DomCoreERP.Core.Entities.Modules.Finance;
 using DomCoreERP.Core.Entities.Modules.Purchasing;
 using Microsoft.EntityFrameworkCore;
