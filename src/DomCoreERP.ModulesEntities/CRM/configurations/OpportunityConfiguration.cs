@@ -20,7 +20,7 @@ public class OpportunityConfiguration : IEntityTypeConfiguration<Opportunity>
         b.Property(x => x.Stage).IsRequired().HasConversion<string>().HasMaxLength(20);
         b.Property(x => x.ExpectedValue).HasPrecision(18, 2).IsRequired();
 
-        b.HasOne(x => x.Lead).WithMany(l => l.Opportunities)
+        b.HasOne(x => x.Lead).WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.LeadId })
             .HasPrincipalKey(l => new { l.CompanyId, l.Id })
             .OnDelete(DeleteBehavior.Restrict).IsRequired(false);

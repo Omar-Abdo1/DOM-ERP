@@ -1,4 +1,4 @@
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.Finance;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;

@@ -1,4 +1,4 @@
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.Purchasing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -24,13 +24,13 @@ public class PurchaseReturnItemConfiguration : IEntityTypeConfiguration<Purchase
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasOne(x => x.PurchaseReturn)
-            .WithMany(r => r.Items)
+            .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.PurchaseReturnId, x.PurchaseReceiptId })
             .HasPrincipalKey(r => new { r.CompanyId, r.Id, r.PurchaseReceiptId })
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasOne(x => x.PurchaseReceiptItem)
-            .WithMany(i => i.ReturnItems)
+            .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.PurchaseReceiptId, x.PurchaseReceiptItemId })
             .HasPrincipalKey(i => new { i.CompanyId, i.PurchaseReceiptId, i.Id })
             .OnDelete(DeleteBehavior.Restrict);

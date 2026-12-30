@@ -1,4 +1,4 @@
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.Sales;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -16,7 +16,7 @@ public class SalesReturnItemConfiguration : IEntityTypeConfiguration<SalesReturn
         b.Property(x => x.Restock).IsRequired();
        
         b.HasOne(x => x.SalesReturn)
-            .WithMany(r => r.Items)
+            .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.SalesReturnId })
             .HasPrincipalKey(r => new { r.CompanyId, r.Id })
             .OnDelete(DeleteBehavior.Restrict);

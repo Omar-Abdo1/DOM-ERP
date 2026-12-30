@@ -1,4 +1,4 @@
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.Purchasing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -30,13 +30,13 @@ public class SupplierInvoiceConfiguration : IEntityTypeConfiguration<SupplierInv
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasOne(x => x.Supplier)
-            .WithMany(s => s.SupplierInvoices)
+            .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.SupplierId })
             .HasPrincipalKey(s => new { s.CompanyId, s.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasOne(x => x.PurchaseOrder)
-            .WithMany(p => p.SupplierInvoices)
+            .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.PurchaseOrderId, x.SupplierId })
             .HasPrincipalKey(p => new { p.CompanyId, p.Id, p.SupplierId })
             .OnDelete(DeleteBehavior.Restrict)

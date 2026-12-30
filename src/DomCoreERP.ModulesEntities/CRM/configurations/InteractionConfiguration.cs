@@ -20,12 +20,12 @@ public class InteractionConfiguration : IEntityTypeConfiguration<Interaction>
         b.Property(x => x.OccurredAt).IsRequired();
         b.Property(x => x.Summary).HasMaxLength(2000);
 
-        b.HasOne(x => x.Lead).WithMany(l => l.Interactions)
+        b.HasOne(x => x.Lead).WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.LeadId })
             .HasPrincipalKey(l => new { l.CompanyId, l.Id })
             .OnDelete(DeleteBehavior.Restrict).IsRequired(false);
 
-        b.HasOne(x => x.Opportunity).WithMany(o => o.Interactions)
+        b.HasOne(x => x.Opportunity).WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.OpportunityId })
             .HasPrincipalKey(o => new { o.CompanyId, o.Id })
             .OnDelete(DeleteBehavior.Restrict).IsRequired(false);

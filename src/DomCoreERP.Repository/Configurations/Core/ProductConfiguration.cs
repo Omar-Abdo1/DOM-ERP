@@ -1,5 +1,4 @@
-using DomCoreERP.Core.Entities.Core;
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;

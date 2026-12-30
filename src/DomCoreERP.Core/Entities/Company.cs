@@ -1,7 +1,4 @@
 using System.Text.Json;
-
-using DomCoreERP.ModulesEntities.Inventory;
-using DomCoreERP.ModulesEntities.Sales;
 using DomCoreERP.Core.Enums;
 
 namespace DomCoreERP.Core.Entities;
@@ -22,8 +19,8 @@ public class Company : BaseEntity
     public ICollection<User> Users { get; set; } = new List<User>();
     public ICollection<Product> Products { get; set; } = new List<Product>();
     public ICollection<Customer> Customers { get; set; } = new List<Customer>();
-    public ICollection<Invoice> Invoices { get; set; } = new List<Invoice>();
-    public ICollection<Payment> Payments { get; set; } = new List<Payment>();
-    public ICollection<InventoryMovement> InventoryMovements { get; set; } = new List<InventoryMovement>();
+    //public ICollection<Invoice> Invoices { get; set; } = new List<Invoice>();
+    //public ICollection<Payment> Payments { get; set; } = new List<Payment>();
+    //public ICollection<InventoryMovement> InventoryMovements { get; set; } = new List<InventoryMovement>();
     public ICollection<ActivityLog> ActivityLogs { get; set; } = new List<ActivityLog>();
 }

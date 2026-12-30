@@ -1,5 +1,5 @@
 using System.Linq.Expressions;
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.Core.Pagination;
 
 namespace DomCoreERP.Core.Repositories;

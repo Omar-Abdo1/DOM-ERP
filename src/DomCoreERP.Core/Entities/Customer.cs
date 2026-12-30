@@ -1,7 +1,5 @@
 using System.Text.Json;
 
-using DomCoreERP.ModulesEntities.Sales;
-
 namespace DomCoreERP.Core.Entities;
 
 public class Customer : BaseEntity , ITenantEntity
@@ -21,5 +19,5 @@ public class Customer : BaseEntity , ITenantEntity
     public string? Code { get; set; }
 
     // Navigation
-    public ICollection<Invoice> Invoices { get; set; } = new List<Invoice>();
+    //public ICollection<Invoice> Invoices { get; set; } = new List<Invoice>();
 }

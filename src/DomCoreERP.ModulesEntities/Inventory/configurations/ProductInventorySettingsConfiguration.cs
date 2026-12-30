@@ -1,4 +1,4 @@
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.Inventory;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -15,7 +15,7 @@ public class ProductInventorySettingsConfiguration : IEntityTypeConfiguration<Pr
         b.Property(x => x.ReorderQuantity).HasPrecision(18, 4).IsRequired();
 
         b.HasOne(x => x.Product)
-            .WithOne(p => p.InventorySettings)
+            .WithOne()
             .HasForeignKey<ProductInventorySettings>(x => new { x.CompanyId, x.ProductId })
             .HasPrincipalKey<Product>(p => new { p.CompanyId, p.Id })
             .OnDelete(DeleteBehavior.Restrict);

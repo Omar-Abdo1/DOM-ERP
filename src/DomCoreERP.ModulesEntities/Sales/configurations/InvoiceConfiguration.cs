@@ -1,5 +1,5 @@
-using DomCoreERP.Core.Entities.Core;
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.Sales;
 
 using Microsoft.EntityFrameworkCore;
@@ -31,12 +31,12 @@ public class InvoiceConfiguration : IEntityTypeConfiguration<Invoice>
 
         // ── FKs ──
         b.HasOne(i => i.Company)
-         .WithMany(c => c.Invoices)
+         .WithMany()
          .HasForeignKey(i => i.CompanyId)
          .OnDelete(DeleteBehavior.Restrict);
         
         b.HasOne(i => i.Customer)
-            .WithMany(c => c.Invoices)
+            .WithMany()
             .HasForeignKey(i => new { i.CompanyId, i.CustomerId })
             .HasPrincipalKey(c => new { c.CompanyId, c.Id })
             .OnDelete(DeleteBehavior.Restrict);

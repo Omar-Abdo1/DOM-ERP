@@ -2,7 +2,7 @@ using DomCoreERP.Core;
 using DomCoreERP.Core.Constants;
 using DomCoreERP.Core.DTOS.Inventory;
 using DomCoreERP.Core.DTOS.Products;
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.Inventory;
 using DomCoreERP.Core.Enums;
 using DomCoreERP.Core.Exception;

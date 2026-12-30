@@ -1,4 +1,4 @@
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.Finance;
 using DomCoreERP.ModulesEntities.Purchasing;
 using Microsoft.EntityFrameworkCore;
@@ -50,20 +50,20 @@ public class AccountTransactionConfiguration : IEntityTypeConfiguration<AccountT
             .IsRequired(false);
 
         b.HasOne(x => x.Account)
-            .WithMany(a => a.Transactions)
+            .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.AccountId })
             .HasPrincipalKey(a => new { a.CompanyId, a.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasOne(x => x.FinanceCategory)
-            .WithMany(c => c.Transactions)
+            .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.FinanceCategoryId })
             .HasPrincipalKey(c => new { c.CompanyId, c.Id })
             .OnDelete(DeleteBehavior.Restrict)
             .IsRequired(false);
 
         b.HasOne(x => x.SalesPayment)
-            .WithMany(p => p.AccountTransactions)
+            .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.SalesPaymentId })
             .HasPrincipalKey(p => new { p.CompanyId, p.Id })
             .OnDelete(DeleteBehavior.Restrict)

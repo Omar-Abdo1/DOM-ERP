@@ -1,4 +1,4 @@
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -9,7 +9,6 @@ public class ActivityLogConfiguration : IEntityTypeConfiguration<ActivityLog>
     public void Configure(EntityTypeBuilder<ActivityLog> b)
     {
         b.HasKey(a => a.Id);
-
         b.Property(a => a.Action).HasMaxLength(100).IsRequired();
         b.Property(a => a.EntityType).HasMaxLength(100).IsRequired();
         b.Property(a => a.Description).HasMaxLength(1000);

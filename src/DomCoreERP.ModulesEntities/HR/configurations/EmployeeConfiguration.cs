@@ -1,5 +1,5 @@
 using DomCoreERP.Core.Entities;
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.HR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -19,17 +19,17 @@ public class EmployeeConfiguration : IEntityTypeConfiguration<Employee>
         b.Property(x => x.Status).IsRequired().HasConversion<string>().HasMaxLength(20);
         b.Property(x => x.CustomFields).HasColumnType("jsonb");
 
-        b.HasOne(x => x.Branch).WithMany(br => br.Employees)
+        b.HasOne(x => x.Branch).WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.BranchId })
             .HasPrincipalKey(br => new { br.CompanyId, br.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne(x => x.Department).WithMany(d => d.Employees)
+        b.HasOne(x => x.Department).WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.DepartmentId })
             .HasPrincipalKey(d => new { d.CompanyId, d.Id })
             .OnDelete(DeleteBehavior.Restrict).IsRequired(false);
 
-        b.HasOne(x => x.Position).WithMany(p => p.Employees)
+        b.HasOne(x => x.Position).WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.PositionId })
             .HasPrincipalKey(p => new { p.CompanyId, p.Id })
             .OnDelete(DeleteBehavior.Restrict).IsRequired(false);

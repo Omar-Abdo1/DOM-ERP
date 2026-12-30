@@ -1,4 +1,4 @@
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.Finance;
 using DomCoreERP.ModulesEntities.Purchasing;
 using Microsoft.EntityFrameworkCore;
@@ -28,7 +28,7 @@ public class SupplierPaymentConfiguration : IEntityTypeConfiguration<SupplierPay
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasOne(x => x.SupplierInvoice)
-            .WithMany(i => i.Payments)
+            .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.SupplierInvoiceId })
             .HasPrincipalKey(i => new { i.CompanyId, i.Id })
             .OnDelete(DeleteBehavior.Restrict);

@@ -1,5 +1,5 @@
-using DomCoreERP.Core.Entities.Core;
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.Inventory;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -24,7 +24,7 @@ public class WarehouseConfiguration : IEntityTypeConfiguration<Warehouse>
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasOne(x => x.Branch)
-            .WithMany(b => b.Warehouses)
+            .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.BranchId })
             .HasPrincipalKey(x => new { x.CompanyId, x.Id })
             .OnDelete(DeleteBehavior.Restrict);

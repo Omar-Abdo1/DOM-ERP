@@ -1,4 +1,4 @@
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.Inventory;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -16,13 +16,13 @@ public class StockLevelConfiguration : IEntityTypeConfiguration<StockLevel>
         b.Property(x => x.RowVersion).IsRowVersion();
 
         b.HasOne(x => x.Warehouse)
-            .WithMany(w => w.StockLevels)
+            .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.WarehouseId })
             .HasPrincipalKey(w => new { w.CompanyId, w.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasOne(x => x.Product)
-            .WithMany(p => p.StockLevels)
+            .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.ProductId })
             .HasPrincipalKey(p => new { p.CompanyId, p.Id })
             .OnDelete(DeleteBehavior.Restrict);

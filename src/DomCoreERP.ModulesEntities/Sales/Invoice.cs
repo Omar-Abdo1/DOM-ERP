@@ -1,8 +1,8 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
 
-using DomCoreERP.Core.Entities.Core;
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.Sales;
 using DomCoreERP.Core.Enums;
 

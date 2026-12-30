@@ -1,5 +1,5 @@
-using DomCoreERP.Core.Entities.Core;
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.Sales;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -29,7 +29,7 @@ public class SalesReturnConfiguration : IEntityTypeConfiguration<SalesReturn>
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasOne(x => x.Invoice)
-            .WithMany(i => i.SalesReturns)
+            .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.InvoiceId })
             .HasPrincipalKey(i => new { i.CompanyId, i.Id })
             .OnDelete(DeleteBehavior.Restrict);

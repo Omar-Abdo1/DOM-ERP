@@ -1,5 +1,4 @@
-using DomCoreERP.Core.Entities.Core;
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.Inventory;
 
 using Microsoft.EntityFrameworkCore;
@@ -20,12 +19,12 @@ public class InventoryMovementConfiguration : IEntityTypeConfiguration<Inventory
 
         // ── FKs ──
         b.HasOne(m => m.Company)
-            .WithMany(c => c.InventoryMovements)
+            .WithMany()
             .HasForeignKey(m => m.CompanyId)
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasOne(m => m.Product)
-            .WithMany(p => p.InventoryMovements)
+            .WithMany()
             .HasForeignKey(m => new { m.CompanyId, m.ProductId })
             .HasPrincipalKey(p => new { p.CompanyId, p.Id })
             .OnDelete(DeleteBehavior.Restrict);

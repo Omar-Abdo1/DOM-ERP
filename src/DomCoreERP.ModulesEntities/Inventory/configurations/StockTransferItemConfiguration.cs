@@ -1,4 +1,4 @@
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.Inventory;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -15,13 +15,13 @@ public class StockTransferItemConfiguration : IEntityTypeConfiguration<StockTran
         b.Property(x => x.Quantity).HasPrecision(18, 4).IsRequired();
 
         b.HasOne(x => x.StockTransfer)
-            .WithMany(t => t.Items)
+            .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.StockTransferId })
             .HasPrincipalKey(t => new { t.CompanyId, t.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasOne(x => x.Product)
-            .WithMany(p => p.StockTransferItems)
+            .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.ProductId })
             .HasPrincipalKey(p => new { p.CompanyId, p.Id })
             .OnDelete(DeleteBehavior.Restrict);

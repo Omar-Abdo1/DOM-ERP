@@ -14,7 +14,7 @@ using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Query;
 
-using Module = DomCoreERP.Core.Entities.Core.Module;
+using Module = DomCoreERP.Core.Entities.Module;
 
 namespace DomCoreERP.Repository;
 

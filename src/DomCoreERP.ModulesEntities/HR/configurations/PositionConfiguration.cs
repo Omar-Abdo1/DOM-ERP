@@ -1,5 +1,5 @@
 using DomCoreERP.Core.Entities;
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.HR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -15,7 +15,7 @@ public class PositionConfiguration : IEntityTypeConfiguration<Position>
         b.Property(x => x.Name).IsRequired().HasMaxLength(200);
         b.Property(x => x.IsActive).IsRequired().HasDefaultValue(true);
 
-        b.HasOne(x => x.Department).WithMany(d => d.Positions)
+        b.HasOne(x => x.Department).WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.DepartmentId })
             .HasPrincipalKey(d => new { d.CompanyId, d.Id })
             .OnDelete(DeleteBehavior.Restrict);

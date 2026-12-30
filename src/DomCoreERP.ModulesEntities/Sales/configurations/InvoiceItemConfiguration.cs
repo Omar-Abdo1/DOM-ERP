@@ -1,4 +1,4 @@
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.Sales;
 
 using Microsoft.EntityFrameworkCore;
@@ -23,7 +23,7 @@ public class InvoiceItemConfiguration : IEntityTypeConfiguration<InvoiceItem>
         // Note: this is already configured on InvoiceConfiguration (Cascade), but
         // it's harmless to be explicit here — it makes this file's behavior obvious.
         b.HasOne(it => it.Invoice)
-            .WithMany(i => i.Items)
+            .WithMany()
             .HasForeignKey(it => it.InvoiceId)
             .OnDelete(DeleteBehavior.Cascade);
         
@@ -46,14 +46,14 @@ public class InvoiceItemConfiguration : IEntityTypeConfiguration<InvoiceItem>
 
 // FK to Invoice (composite)
         b.HasOne(x => x.Invoice)
-            .WithMany(i => i.Items)
+            .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.InvoiceId })
             .HasPrincipalKey(i => new { i.CompanyId, i.Id })
             .OnDelete(DeleteBehavior.Cascade);
 
 // FK to Product (composite)
         b.HasOne(x => x.Product)
-            .WithMany(p=>p.InvoiceItems)
+            .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.ProductId })
             .HasPrincipalKey(p => new { p.CompanyId, p.Id })
             .OnDelete(DeleteBehavior.Restrict);

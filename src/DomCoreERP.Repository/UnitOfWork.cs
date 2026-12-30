@@ -1,7 +1,7 @@
 // Repository/UnitOfWork.cs
 using System.Collections;
 using DomCoreERP.Core;
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.Core.Repositories;
 
 using Microsoft.EntityFrameworkCore;

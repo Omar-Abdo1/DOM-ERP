@@ -1,4 +1,4 @@
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 
 namespace DomCoreERP.ModulesEntities.Purchasing;
 

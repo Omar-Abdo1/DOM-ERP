@@ -1,9 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
 
-using DomCoreERP.ModulesEntities.Inventory;
-using DomCoreERP.ModulesEntities.Purchasing;
-using DomCoreERP.ModulesEntities.Sales;
 using DomCoreERP.Core.Enums;
 
 namespace DomCoreERP.Core.Entities;
@@ -34,13 +31,13 @@ public class Product : BaseEntity , ITenantEntity
     public Guid? UnitId { get; set; }
 
     // Navigation
-    public ICollection<InventoryMovement> InventoryMovements { get; set; } = new List<InventoryMovement>();
-    public ICollection<InvoiceItem> InvoiceItems { get; set; } = new List<InvoiceItem>();
+    //public ICollection<InventoryMovement> InventoryMovements { get; set; } = new List<InventoryMovement>();
+    //public ICollection<InvoiceItem> InvoiceItems { get; set; } = new List<InvoiceItem>();
     
     public Category? Category { get; set; }
     public Unit? Unit { get; set; }
-    public ICollection<StockLevel> StockLevels { get; set; } = new List<StockLevel>();
-    public ProductInventorySettings? InventorySettings { get; set; }
-    public ICollection<PurchaseOrderItem> PurchaseOrderItems { get; set; } = new List<PurchaseOrderItem>();
-    public ICollection<StockTransferItem> StockTransferItems { get; set; } = new List<StockTransferItem>();
+    //public ICollection<StockLevel> StockLevels { get; set; } = new List<StockLevel>();
+    //public ProductInventorySettings? InventorySettings { get; set; }
+    //public ICollection<PurchaseOrderItem> PurchaseOrderItems { get; set; } = new List<PurchaseOrderItem>();
+    //public ICollection<StockTransferItem> StockTransferItems { get; set; } = new List<StockTransferItem>();
 }

@@ -1,5 +1,5 @@
 using DomCoreERP.Core.Entities;
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.HR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -20,12 +20,12 @@ public class LeaveRequestConfiguration : IEntityTypeConfiguration<LeaveRequest>
         b.Property(x => x.Status).IsRequired().HasConversion<string>().HasMaxLength(20);
         b.Property(x => x.Days).HasPrecision(5, 1).IsRequired();
 
-        b.HasOne(x => x.Employee).WithMany(e => e.LeaveRequests)
+        b.HasOne(x => x.Employee).WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.EmployeeId })
             .HasPrincipalKey(e => new { e.CompanyId, e.Id })
             .OnDelete(DeleteBehavior.Restrict);
 
-        b.HasOne(x => x.LeaveType).WithMany(t => t.LeaveRequests)
+        b.HasOne(x => x.LeaveType).WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.LeaveTypeId })
             .HasPrincipalKey(t => new { t.CompanyId, t.Id })
             .OnDelete(DeleteBehavior.Restrict);

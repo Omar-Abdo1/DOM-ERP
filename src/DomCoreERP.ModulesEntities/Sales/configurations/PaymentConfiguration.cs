@@ -1,5 +1,5 @@
-using DomCoreERP.Core.Entities.Core;
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.Finance;
 using DomCoreERP.ModulesEntities.Sales;
 
@@ -27,12 +27,12 @@ public class PaymentConfiguration : IEntityTypeConfiguration<Payment>
 
         // ── FKs ──
         b.HasOne(p => p.Company)
-            .WithMany(c => c.Payments)
+            .WithMany()
             .HasForeignKey(p => p.CompanyId)
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasOne(p => p.Invoice)
-            .WithMany(i => i.Payments)
+            .WithMany()
             .HasForeignKey(p => new { p.CompanyId, p.InvoiceId })
             .HasPrincipalKey(i => new { i.CompanyId, i.Id })
             .OnDelete(DeleteBehavior.Restrict);

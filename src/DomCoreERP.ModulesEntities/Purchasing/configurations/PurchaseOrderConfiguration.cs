@@ -1,5 +1,5 @@
-using DomCoreERP.Core.Entities.Core;
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
+using DomCoreERP.Core.Entities;
 using DomCoreERP.ModulesEntities.Purchasing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -28,7 +28,7 @@ public class PurchaseOrderConfiguration : IEntityTypeConfiguration<PurchaseOrder
             .OnDelete(DeleteBehavior.Restrict);
 
         b.HasOne(x => x.Supplier)
-            .WithMany(s => s.PurchaseOrders)
+            .WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.SupplierId })
             .HasPrincipalKey(s => new { s.CompanyId, s.Id })
             .OnDelete(DeleteBehavior.Restrict);

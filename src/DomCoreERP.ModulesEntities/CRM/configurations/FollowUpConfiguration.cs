@@ -15,12 +15,12 @@ public class FollowUpConfiguration : IEntityTypeConfiguration<FollowUp>
         b.Property(x => x.Status).IsRequired().HasConversion<string>().HasMaxLength(20);
         b.Property(x => x.Notes).HasMaxLength(2000);
 
-        b.HasOne(x => x.Lead).WithMany(l => l.FollowUps)
+        b.HasOne(x => x.Lead).WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.LeadId })
             .HasPrincipalKey(l => new { l.CompanyId, l.Id })
             .OnDelete(DeleteBehavior.Restrict).IsRequired(false);
 
-        b.HasOne(x => x.Opportunity).WithMany(o => o.FollowUps)
+        b.HasOne(x => x.Opportunity).WithMany()
             .HasForeignKey(x => new { x.CompanyId, x.OpportunityId })
             .HasPrincipalKey(o => new { o.CompanyId, o.Id })
             .OnDelete(DeleteBehavior.Restrict).IsRequired(false);

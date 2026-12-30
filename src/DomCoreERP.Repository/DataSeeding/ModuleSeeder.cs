@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-using DomCoreERP.Core.Entities.Core;
+using DomCoreERP.Core.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace DomCoreERP.Repository.DataSeeding;
