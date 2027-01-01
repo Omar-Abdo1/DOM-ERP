@@ -23,7 +23,7 @@ namespace DomCoreERP.Repository.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.ActivityLog", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.ActivityLog", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -74,10 +74,10 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("EntityType", "EntityId");
 
-                    b.ToTable("ActivityLogs", (string)null);
+                    b.ToTable("ActivityLogs");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Branch", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Branch", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -123,7 +123,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("Branches", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Category", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Category", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -161,7 +161,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("Categories", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Company", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Company", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -212,10 +212,10 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("Status");
 
-                    b.ToTable("Companies", (string)null);
+                    b.ToTable("Companies");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.CompanyModule", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.CompanyModule", b =>
                 {
                     b.Property<Guid>("CompanyId")
                         .HasColumnType("uuid");
@@ -255,7 +255,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("CompanyModules", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.CompanyModuleEvent", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.CompanyModuleEvent", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -299,7 +299,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("CompanyModuleEvents", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.CompanyRole", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.CompanyRole", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -340,7 +340,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("CompanyRoles", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.CompanyRolePermission", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.CompanyRolePermission", b =>
                 {
                     b.Property<Guid>("CompanyRoleId")
                         .HasColumnType("uuid");
@@ -359,7 +359,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("CompanyRolePermissions", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.CompanySettings", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.CompanySettings", b =>
                 {
                     b.Property<Guid>("CompanyId")
                         .HasColumnType("uuid");
@@ -401,7 +401,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("CompanySettings", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.CustomFieldDefinition", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.CustomFieldDefinition", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -467,7 +467,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("CustomFieldDefinitions", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Customer", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Customer", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -528,10 +528,10 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("CompanyId", "Phone");
 
-                    b.ToTable("Customers", (string)null);
+                    b.ToTable("Customers");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.DocumentSequence", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.DocumentSequence", b =>
                 {
                     b.Property<Guid>("CompanyId")
                         .HasColumnType("uuid");
@@ -548,7 +548,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("DocumentSequences", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Module", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Module", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -590,7 +590,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("Modules", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Product", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Product", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -681,10 +681,10 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("CompanyId", "UnitId");
 
-                    b.ToTable("Products", (string)null);
+                    b.ToTable("Products");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.RefreshToken", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.RefreshToken", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -729,10 +729,10 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("RefreshTokens", (string)null);
+                    b.ToTable("RefreshTokens");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Unit", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Unit", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -775,7 +775,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("Units", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.User", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -866,7 +866,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("Users", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.UserCompanyRole", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.UserCompanyRole", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -914,7 +914,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("UserCompanyRoles", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.UserCompanyRoleBranch", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.UserCompanyRoleBranch", b =>
                 {
                     b.Property<Guid>("UserCompanyRoleId")
                         .HasColumnType("uuid");
@@ -934,7 +934,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("UserCompanyRoleBranches", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.CRM.FollowUp", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.CRM.FollowUp", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -976,6 +976,10 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("AssigneeUserId");
 
+                    b.HasIndex("LeadId");
+
+                    b.HasIndex("OpportunityId");
+
                     b.HasIndex("CompanyId", "AssigneeUserId");
 
                     b.HasIndex("CompanyId", "LeadId");
@@ -987,7 +991,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("FollowUps", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.CRM.Interaction", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.CRM.Interaction", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1032,6 +1036,10 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("CreatedBy");
 
+                    b.HasIndex("LeadId");
+
+                    b.HasIndex("OpportunityId");
+
                     b.HasIndex("CompanyId", "CustomerId");
 
                     b.HasIndex("CompanyId", "LeadId");
@@ -1046,7 +1054,7 @@ namespace DomCoreERP.Repository.Migrations
                         });
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.CRM.Lead", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.CRM.Lead", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1108,7 +1116,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("Leads", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.CRM.Opportunity", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.CRM.Opportunity", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1151,6 +1159,8 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("LeadId");
+
                     b.HasIndex("OwnerUserId");
 
                     b.HasIndex("CompanyId", "CustomerId");
@@ -1167,7 +1177,7 @@ namespace DomCoreERP.Repository.Migrations
                         });
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Finance.Account", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Finance.Account", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1217,7 +1227,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("Accounts", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Finance.AccountTransaction", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Finance.AccountTransaction", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1249,6 +1259,9 @@ namespace DomCoreERP.Repository.Migrations
                     b.Property<Guid?>("FinanceCategoryId")
                         .HasColumnType("uuid");
 
+                    b.Property<Guid?>("PaymentId")
+                        .HasColumnType("uuid");
+
                     b.Property<Guid?>("SalesPaymentId")
                         .HasColumnType("uuid");
 
@@ -1268,7 +1281,13 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AccountId");
+
                     b.HasIndex("CreatedBy");
+
+                    b.HasIndex("FinanceCategoryId");
+
+                    b.HasIndex("PaymentId");
 
                     b.HasIndex("CompanyId", "BranchId");
 
@@ -1296,7 +1315,7 @@ namespace DomCoreERP.Repository.Migrations
                         });
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Finance.FinanceCategory", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Finance.FinanceCategory", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1336,7 +1355,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("FinanceCategories", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.HR.AttendanceRecord", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.HR.AttendanceRecord", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1372,6 +1391,8 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasAlternateKey("CompanyId", "Id");
 
+                    b.HasIndex("EmployeeId");
+
                     b.HasIndex("CompanyId", "Date");
 
                     b.HasIndex("CompanyId", "EmployeeId", "Date")
@@ -1383,7 +1404,7 @@ namespace DomCoreERP.Repository.Migrations
                         });
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.HR.Department", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.HR.Department", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1418,7 +1439,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("Departments", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.HR.Employee", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.HR.Employee", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1472,6 +1493,10 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("DepartmentId");
+
+                    b.HasIndex("PositionId");
+
                     b.HasIndex("UserId");
 
                     b.HasIndex("CompanyId", "BranchId");
@@ -1488,7 +1513,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("Employees", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.HR.LeaveBalance", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.HR.LeaveBalance", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1530,6 +1555,10 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasAlternateKey("CompanyId", "Id");
 
+                    b.HasIndex("EmployeeId");
+
+                    b.HasIndex("LeaveTypeId");
+
                     b.HasIndex("CompanyId", "LeaveTypeId");
 
                     b.HasIndex("CompanyId", "EmployeeId", "LeaveTypeId", "Year")
@@ -1543,7 +1572,7 @@ namespace DomCoreERP.Repository.Migrations
                         });
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.HR.LeaveRequest", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.HR.LeaveRequest", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1591,6 +1620,10 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("DecidedBy");
 
+                    b.HasIndex("EmployeeId");
+
+                    b.HasIndex("LeaveTypeId");
+
                     b.HasIndex("CompanyId", "LeaveTypeId");
 
                     b.HasIndex("CompanyId", "Status");
@@ -1605,7 +1638,7 @@ namespace DomCoreERP.Repository.Migrations
                         });
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.HR.LeaveType", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.HR.LeaveType", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1643,7 +1676,7 @@ namespace DomCoreERP.Repository.Migrations
                         });
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.HR.Position", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.HR.Position", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1673,12 +1706,14 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("DepartmentId");
+
                     b.HasIndex("CompanyId", "DepartmentId");
 
                     b.ToTable("Positions", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Inventory.InventoryMovement", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Inventory.InventoryMovement", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1749,10 +1784,10 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("ReferenceType", "ReferenceId");
 
-                    b.ToTable("InventoryMovements", (string)null);
+                    b.ToTable("InventoryMovements");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Inventory.ProductInventorySettings", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Inventory.ProductInventorySettings", b =>
                 {
                     b.Property<Guid>("CompanyId")
                         .HasColumnType("uuid");
@@ -1773,7 +1808,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("ProductInventorySettings", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Inventory.StockLevel", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Inventory.StockLevel", b =>
                 {
                     b.Property<Guid>("CompanyId")
                         .HasColumnType("uuid");
@@ -1796,12 +1831,14 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasKey("CompanyId", "WarehouseId", "ProductId");
 
+                    b.HasIndex("WarehouseId");
+
                     b.HasIndex("CompanyId", "ProductId");
 
                     b.ToTable("StockLevels", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Inventory.StockTransfer", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Inventory.StockTransfer", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1854,7 +1891,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("StockTransfers", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Inventory.StockTransferItem", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Inventory.StockTransferItem", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1881,6 +1918,8 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("StockTransferId");
+
                     b.HasIndex("CompanyId", "ProductId");
 
                     b.HasIndex("CompanyId", "StockTransferId");
@@ -1888,7 +1927,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("StockTransferItems", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Inventory.Warehouse", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Inventory.Warehouse", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1936,7 +1975,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("Warehouses", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseOrder", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.PurchaseOrder", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -1987,6 +2026,8 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("CreatedBy");
 
+                    b.HasIndex("SupplierId");
+
                     b.HasIndex("CompanyId", "Number")
                         .IsUnique();
 
@@ -2002,7 +2043,7 @@ namespace DomCoreERP.Repository.Migrations
                         });
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseOrderItem", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.PurchaseOrderItem", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -2043,6 +2084,8 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasAlternateKey("CompanyId", "Id");
 
+                    b.HasIndex("PurchaseOrderId");
+
                     b.HasIndex("CompanyId", "ProductId");
 
                     b.HasIndex("CompanyId", "PurchaseOrderId");
@@ -2061,7 +2104,7 @@ namespace DomCoreERP.Repository.Migrations
                         });
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseReceipt", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.PurchaseReceipt", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -2095,6 +2138,8 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("PurchaseOrderId");
+
                     b.HasIndex("ReceivedBy");
 
                     b.HasIndex("CompanyId", "Number")
@@ -2107,7 +2152,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("PurchaseReceipts", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseReceiptItem", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.PurchaseReceiptItem", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -2145,6 +2190,10 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasAlternateKey("CompanyId", "Id");
 
+                    b.HasIndex("PurchaseOrderItemId");
+
+                    b.HasIndex("PurchaseReceiptId");
+
                     b.HasIndex("CompanyId", "PurchaseOrderItemId");
 
                     b.HasIndex("CompanyId", "PurchaseReceiptId");
@@ -2159,7 +2208,7 @@ namespace DomCoreERP.Repository.Migrations
                         });
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseReturn", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.PurchaseReturn", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -2200,6 +2249,8 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("CreatedBy");
 
+                    b.HasIndex("PurchaseReceiptId");
+
                     b.HasIndex("CompanyId", "Number")
                         .IsUnique();
 
@@ -2210,7 +2261,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("PurchaseReturns", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseReturnItem", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.PurchaseReturnItem", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -2240,6 +2291,10 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("PurchaseReceiptItemId");
+
+                    b.HasIndex("PurchaseReturnId");
+
                     b.HasIndex("CompanyId", "PurchaseReceiptItemId");
 
                     b.HasIndex("CompanyId", "PurchaseReturnId");
@@ -2254,7 +2309,7 @@ namespace DomCoreERP.Repository.Migrations
                         });
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.Supplier", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.Supplier", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -2300,7 +2355,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("Suppliers", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.SupplierInvoice", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.SupplierInvoice", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -2355,6 +2410,10 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("CreatedBy");
 
+                    b.HasIndex("PurchaseOrderId");
+
+                    b.HasIndex("SupplierId");
+
                     b.HasIndex("CompanyId", "Number")
                         .IsUnique();
 
@@ -2374,7 +2433,7 @@ namespace DomCoreERP.Repository.Migrations
                         });
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.SupplierPayment", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.SupplierPayment", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -2423,6 +2482,8 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("CreatedBy");
 
+                    b.HasIndex("SupplierInvoiceId");
+
                     b.HasIndex("CompanyId", "AccountId");
 
                     b.HasIndex("CompanyId", "IdempotencyKey")
@@ -2437,7 +2498,7 @@ namespace DomCoreERP.Repository.Migrations
                         });
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Sales.Invoice", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Sales.Invoice", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -2532,10 +2593,10 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("CompanyId", "Status");
 
-                    b.ToTable("Invoices", (string)null);
+                    b.ToTable("Invoices");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Sales.InvoiceItem", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Sales.InvoiceItem", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -2616,10 +2677,10 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("CompanyId", "ProductId");
 
-                    b.ToTable("InvoiceItems", (string)null);
+                    b.ToTable("InvoiceItems");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Sales.Payment", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Sales.Payment", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -2708,10 +2769,10 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("CompanyId", "PaymentDate");
 
-                    b.ToTable("Payments", (string)null);
+                    b.ToTable("Payments");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Sales.SalesReturn", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Sales.SalesReturn", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -2759,6 +2820,8 @@ namespace DomCoreERP.Repository.Migrations
 
                     b.HasIndex("ApprovedBy");
 
+                    b.HasIndex("InvoiceId");
+
                     b.HasIndex("RequestedBy");
 
                     b.HasIndex("CompanyId", "BranchId");
@@ -2773,7 +2836,7 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("SalesReturns", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Sales.SalesReturnItem", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Sales.SalesReturnItem", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -2802,6 +2865,8 @@ namespace DomCoreERP.Repository.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("SalesReturnId");
 
                     b.HasIndex("CompanyId", "InvoiceItemId");
 
@@ -2940,15 +3005,15 @@ namespace DomCoreERP.Repository.Migrations
                     b.ToTable("UserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.ActivityLog", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.ActivityLog", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "ActorUser")
+                    b.HasOne("DomCoreERP.Core.Entities.User", "ActorUser")
                         .WithMany()
                         .HasForeignKey("ActorUserId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", "Company")
+                    b.HasOne("DomCoreERP.Core.Entities.Company", "Company")
                         .WithMany("ActivityLogs")
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.SetNull);
@@ -2958,43 +3023,43 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("Company");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Branch", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Branch", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Category", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Category", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.CompanyModule", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.CompanyModule", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", "Company")
+                    b.HasOne("DomCoreERP.Core.Entities.Company", "Company")
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "DisabledByUser")
+                    b.HasOne("DomCoreERP.Core.Entities.User", "DisabledByUser")
                         .WithMany()
                         .HasForeignKey("DisabledBy")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "EnabledByUser")
+                    b.HasOne("DomCoreERP.Core.Entities.User", "EnabledByUser")
                         .WithMany()
                         .HasForeignKey("EnabledBy")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Module", "Module")
+                    b.HasOne("DomCoreERP.Core.Entities.Module", "Module")
                         .WithMany("CompanyModules")
                         .HasForeignKey("ModuleId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -3009,21 +3074,21 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("Module");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.CompanyModuleEvent", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.CompanyModuleEvent", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "ByUser")
+                    b.HasOne("DomCoreERP.Core.Entities.User", "ByUser")
                         .WithMany()
                         .HasForeignKey("By")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", "Company")
+                    b.HasOne("DomCoreERP.Core.Entities.Company", "Company")
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Module", "Module")
+                    b.HasOne("DomCoreERP.Core.Entities.Module", "Module")
                         .WithMany("Events")
                         .HasForeignKey("ModuleId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -3036,24 +3101,24 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("Module");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.CompanyRole", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.CompanyRole", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.CompanyRolePermission", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.CompanyRolePermission", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.CompanyRole", "CompanyRole")
+                    b.HasOne("DomCoreERP.Core.Entities.CompanyRole", "CompanyRole")
                         .WithMany("Permissions")
                         .HasForeignKey("CompanyId", "CompanyRoleId")
                         .HasPrincipalKey("CompanyId", "Id")
@@ -3063,29 +3128,29 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("CompanyRole");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.CompanySettings", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.CompanySettings", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", "Company")
+                    b.HasOne("DomCoreERP.Core.Entities.Company", "Company")
                         .WithOne()
-                        .HasForeignKey("DomCoreERP.Core.Entities.Core.CompanySettings", "CompanyId")
+                        .HasForeignKey("DomCoreERP.Core.Entities.CompanySettings", "CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Company");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.CustomFieldDefinition", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.CustomFieldDefinition", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Customer", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Customer", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", "Company")
+                    b.HasOne("DomCoreERP.Core.Entities.Company", "Company")
                         .WithMany("Customers")
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -3094,30 +3159,30 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("Company");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.DocumentSequence", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.DocumentSequence", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Product", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Product", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", "Company")
+                    b.HasOne("DomCoreERP.Core.Entities.Company", "Company")
                         .WithMany("Products")
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Category", "Category")
+                    b.HasOne("DomCoreERP.Core.Entities.Category", "Category")
                         .WithMany("Products")
                         .HasForeignKey("CompanyId", "CategoryId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Unit", "Unit")
+                    b.HasOne("DomCoreERP.Core.Entities.Unit", "Unit")
                         .WithMany("Products")
                         .HasForeignKey("CompanyId", "UnitId")
                         .HasPrincipalKey("CompanyId", "Id")
@@ -3130,9 +3195,9 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("Unit");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.RefreshToken", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.RefreshToken", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "User")
+                    b.HasOne("DomCoreERP.Core.Entities.User", "User")
                         .WithMany("RefreshTokens")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -3141,18 +3206,18 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Unit", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Unit", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.User", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.User", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", "Company")
+                    b.HasOne("DomCoreERP.Core.Entities.Company", "Company")
                         .WithMany("Users")
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -3160,21 +3225,21 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("Company");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.UserCompanyRole", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.UserCompanyRole", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "User")
+                    b.HasOne("DomCoreERP.Core.Entities.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.CompanyRole", "CompanyRole")
+                    b.HasOne("DomCoreERP.Core.Entities.CompanyRole", "CompanyRole")
                         .WithMany("UserRoles")
                         .HasForeignKey("CompanyId", "CompanyRoleId")
                         .HasPrincipalKey("CompanyId", "Id")
@@ -3186,22 +3251,22 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.UserCompanyRoleBranch", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.UserCompanyRoleBranch", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Branch", "Branch")
+                    b.HasOne("DomCoreERP.Core.Entities.Branch", "Branch")
                         .WithMany()
                         .HasForeignKey("CompanyId", "BranchId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.UserCompanyRole", "UserCompanyRole")
+                    b.HasOne("DomCoreERP.Core.Entities.UserCompanyRole", "UserCompanyRole")
                         .WithMany("Branches")
                         .HasForeignKey("CompanyId", "UserCompanyRoleId")
                         .HasPrincipalKey("CompanyId", "Id")
@@ -3213,27 +3278,35 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("UserCompanyRole");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.CRM.FollowUp", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.CRM.FollowUp", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "AssigneeUser")
+                    b.HasOne("DomCoreERP.Core.Entities.User", "AssigneeUser")
                         .WithMany()
                         .HasForeignKey("AssigneeUserId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.CRM.Lead", "Lead")
+                    b.HasOne("DomCoreERP.ModulesEntities.CRM.Lead", null)
                         .WithMany("FollowUps")
+                        .HasForeignKey("LeadId");
+
+                    b.HasOne("DomCoreERP.ModulesEntities.CRM.Opportunity", null)
+                        .WithMany("FollowUps")
+                        .HasForeignKey("OpportunityId");
+
+                    b.HasOne("DomCoreERP.ModulesEntities.CRM.Lead", "Lead")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "LeadId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.CRM.Opportunity", "Opportunity")
-                        .WithMany("FollowUps")
+                    b.HasOne("DomCoreERP.ModulesEntities.CRM.Opportunity", "Opportunity")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "OpportunityId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -3245,34 +3318,42 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("Opportunity");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.CRM.Interaction", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.CRM.Interaction", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "CreatedByUser")
+                    b.HasOne("DomCoreERP.Core.Entities.User", "CreatedByUser")
                         .WithMany()
                         .HasForeignKey("CreatedBy")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Customer", "Customer")
+                    b.HasOne("DomCoreERP.ModulesEntities.CRM.Lead", null)
+                        .WithMany("Interactions")
+                        .HasForeignKey("LeadId");
+
+                    b.HasOne("DomCoreERP.ModulesEntities.CRM.Opportunity", null)
+                        .WithMany("Interactions")
+                        .HasForeignKey("OpportunityId");
+
+                    b.HasOne("DomCoreERP.Core.Entities.Customer", "Customer")
                         .WithMany()
                         .HasForeignKey("CompanyId", "CustomerId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.CRM.Lead", "Lead")
-                        .WithMany("Interactions")
+                    b.HasOne("DomCoreERP.ModulesEntities.CRM.Lead", "Lead")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "LeadId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.CRM.Opportunity", "Opportunity")
-                        .WithMany("Interactions")
+                    b.HasOne("DomCoreERP.ModulesEntities.CRM.Opportunity", "Opportunity")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "OpportunityId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -3286,20 +3367,20 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("Opportunity");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.CRM.Lead", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.CRM.Lead", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "OwnerUser")
+                    b.HasOne("DomCoreERP.Core.Entities.User", "OwnerUser")
                         .WithMany()
                         .HasForeignKey("OwnerUserId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Customer", "ConvertedCustomer")
+                    b.HasOne("DomCoreERP.Core.Entities.Customer", "ConvertedCustomer")
                         .WithMany()
                         .HasForeignKey("CompanyId", "ConvertedCustomerId")
                         .HasPrincipalKey("CompanyId", "Id")
@@ -3310,27 +3391,31 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("OwnerUser");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.CRM.Opportunity", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.CRM.Opportunity", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "OwnerUser")
+                    b.HasOne("DomCoreERP.ModulesEntities.CRM.Lead", null)
+                        .WithMany("Opportunities")
+                        .HasForeignKey("LeadId");
+
+                    b.HasOne("DomCoreERP.Core.Entities.User", "OwnerUser")
                         .WithMany()
                         .HasForeignKey("OwnerUserId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Customer", "Customer")
+                    b.HasOne("DomCoreERP.Core.Entities.Customer", "Customer")
                         .WithMany()
                         .HasForeignKey("CompanyId", "CustomerId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.CRM.Lead", "Lead")
-                        .WithMany("Opportunities")
+                    b.HasOne("DomCoreERP.ModulesEntities.CRM.Lead", "Lead")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "LeadId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -3342,55 +3427,69 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("OwnerUser");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Finance.Account", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Finance.Account", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Finance.AccountTransaction", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Finance.AccountTransaction", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.ModulesEntities.Finance.Account", null)
+                        .WithMany("Transactions")
+                        .HasForeignKey("AccountId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "CreatedByUser")
+                    b.HasOne("DomCoreERP.Core.Entities.User", "CreatedByUser")
                         .WithMany()
                         .HasForeignKey("CreatedBy")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Finance.Account", "Account")
+                    b.HasOne("DomCoreERP.ModulesEntities.Finance.FinanceCategory", null)
                         .WithMany("Transactions")
+                        .HasForeignKey("FinanceCategoryId");
+
+                    b.HasOne("DomCoreERP.ModulesEntities.Sales.Payment", null)
+                        .WithMany("AccountTransactions")
+                        .HasForeignKey("PaymentId");
+
+                    b.HasOne("DomCoreERP.ModulesEntities.Finance.Account", "Account")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "AccountId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Branch", "Branch")
+                    b.HasOne("DomCoreERP.Core.Entities.Branch", "Branch")
                         .WithMany()
                         .HasForeignKey("CompanyId", "BranchId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Finance.FinanceCategory", "FinanceCategory")
-                        .WithMany("Transactions")
+                    b.HasOne("DomCoreERP.ModulesEntities.Finance.FinanceCategory", "FinanceCategory")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "FinanceCategoryId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Sales.Payment", "SalesPayment")
-                        .WithMany("AccountTransactions")
+                    b.HasOne("DomCoreERP.ModulesEntities.Sales.Payment", "SalesPayment")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "SalesPaymentId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Purchasing.SupplierPayment", "SupplierPayment")
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.SupplierPayment", "SupplierPayment")
                         .WithMany()
                         .HasForeignKey("CompanyId", "SupplierPaymentId")
                         .HasPrincipalKey("CompanyId", "Id")
@@ -3409,25 +3508,31 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("SupplierPayment");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Finance.FinanceCategory", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Finance.FinanceCategory", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.HR.AttendanceRecord", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.HR.AttendanceRecord", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.HR.Employee", "Employee")
+                    b.HasOne("DomCoreERP.ModulesEntities.HR.Employee", null)
                         .WithMany("AttendanceRecords")
+                        .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.ModulesEntities.HR.Employee", "Employee")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "EmployeeId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -3436,43 +3541,51 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("Employee");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.HR.Department", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.HR.Department", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.HR.Employee", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.HR.Employee", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "User")
+                    b.HasOne("DomCoreERP.ModulesEntities.HR.Department", null)
+                        .WithMany("Employees")
+                        .HasForeignKey("DepartmentId");
+
+                    b.HasOne("DomCoreERP.ModulesEntities.HR.Position", null)
+                        .WithMany("Employees")
+                        .HasForeignKey("PositionId");
+
+                    b.HasOne("DomCoreERP.Core.Entities.User", "User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Branch", "Branch")
-                        .WithMany("Employees")
+                    b.HasOne("DomCoreERP.Core.Entities.Branch", "Branch")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "BranchId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.HR.Department", "Department")
-                        .WithMany("Employees")
+                    b.HasOne("DomCoreERP.ModulesEntities.HR.Department", "Department")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "DepartmentId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.HR.Position", "Position")
-                        .WithMany("Employees")
+                    b.HasOne("DomCoreERP.ModulesEntities.HR.Position", "Position")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "PositionId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -3486,23 +3599,35 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.HR.LeaveBalance", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.HR.LeaveBalance", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.HR.Employee", "Employee")
+                    b.HasOne("DomCoreERP.ModulesEntities.HR.Employee", null)
                         .WithMany("LeaveBalances")
+                        .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.ModulesEntities.HR.LeaveType", null)
+                        .WithMany("LeaveBalances")
+                        .HasForeignKey("LeaveTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.ModulesEntities.HR.Employee", "Employee")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "EmployeeId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.HR.LeaveType", "LeaveType")
-                        .WithMany("LeaveBalances")
+                    b.HasOne("DomCoreERP.ModulesEntities.HR.LeaveType", "LeaveType")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "LeaveTypeId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -3513,28 +3638,40 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("LeaveType");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.HR.LeaveRequest", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.HR.LeaveRequest", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "DecidedByUser")
+                    b.HasOne("DomCoreERP.Core.Entities.User", "DecidedByUser")
                         .WithMany()
                         .HasForeignKey("DecidedBy")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.HR.Employee", "Employee")
+                    b.HasOne("DomCoreERP.ModulesEntities.HR.Employee", null)
                         .WithMany("LeaveRequests")
+                        .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.ModulesEntities.HR.LeaveType", null)
+                        .WithMany("LeaveRequests")
+                        .HasForeignKey("LeaveTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.ModulesEntities.HR.Employee", "Employee")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "EmployeeId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.HR.LeaveType", "LeaveType")
-                        .WithMany("LeaveRequests")
+                    b.HasOne("DomCoreERP.ModulesEntities.HR.LeaveType", "LeaveType")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "LeaveTypeId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -3547,25 +3684,31 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("LeaveType");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.HR.LeaveType", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.HR.LeaveType", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.HR.Position", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.HR.Position", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.HR.Department", "Department")
+                    b.HasOne("DomCoreERP.ModulesEntities.HR.Department", null)
                         .WithMany("Positions")
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.ModulesEntities.HR.Department", "Department")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "DepartmentId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -3574,34 +3717,34 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("Department");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Inventory.InventoryMovement", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Inventory.InventoryMovement", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", "Company")
-                        .WithMany("InventoryMovements")
+                    b.HasOne("DomCoreERP.Core.Entities.Company", "Company")
+                        .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "CreatedByUser")
+                    b.HasOne("DomCoreERP.Core.Entities.User", "CreatedByUser")
                         .WithMany()
                         .HasForeignKey("CreatedBy")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Branch", "Branch")
+                    b.HasOne("DomCoreERP.Core.Entities.Branch", "Branch")
                         .WithMany()
                         .HasForeignKey("CompanyId", "BranchId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Product", "Product")
-                        .WithMany("InventoryMovements")
+                    b.HasOne("DomCoreERP.Core.Entities.Product", "Product")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "ProductId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Inventory.Warehouse", "Warehouse")
+                    b.HasOne("DomCoreERP.ModulesEntities.Inventory.Warehouse", "Warehouse")
                         .WithMany()
                         .HasForeignKey("CompanyId", "WarehouseId")
                         .HasPrincipalKey("CompanyId", "Id")
@@ -3618,29 +3761,35 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("Warehouse");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Inventory.ProductInventorySettings", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Inventory.ProductInventorySettings", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Product", "Product")
-                        .WithOne("InventorySettings")
-                        .HasForeignKey("DomCoreERP.Core.Entities.Modules.Inventory.ProductInventorySettings", "CompanyId", "ProductId")
-                        .HasPrincipalKey("DomCoreERP.Core.Entities.Core.Product", "CompanyId", "Id")
+                    b.HasOne("DomCoreERP.Core.Entities.Product", "Product")
+                        .WithOne()
+                        .HasForeignKey("DomCoreERP.ModulesEntities.Inventory.ProductInventorySettings", "CompanyId", "ProductId")
+                        .HasPrincipalKey("DomCoreERP.Core.Entities.Product", "CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Product");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Inventory.StockLevel", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Inventory.StockLevel", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Product", "Product")
+                    b.HasOne("DomCoreERP.ModulesEntities.Inventory.Warehouse", null)
                         .WithMany("StockLevels")
+                        .HasForeignKey("WarehouseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.Core.Entities.Product", "Product")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "ProductId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Inventory.Warehouse", "Warehouse")
-                        .WithMany("StockLevels")
+                    b.HasOne("DomCoreERP.ModulesEntities.Inventory.Warehouse", "Warehouse")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "WarehouseId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -3651,35 +3800,35 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("Warehouse");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Inventory.StockTransfer", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Inventory.StockTransfer", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "CreatedByUser")
+                    b.HasOne("DomCoreERP.Core.Entities.User", "CreatedByUser")
                         .WithMany()
                         .HasForeignKey("CreatedBy")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Branch", "Branch")
+                    b.HasOne("DomCoreERP.Core.Entities.Branch", "Branch")
                         .WithMany()
                         .HasForeignKey("CompanyId", "BranchId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Inventory.Warehouse", "FromWarehouse")
+                    b.HasOne("DomCoreERP.ModulesEntities.Inventory.Warehouse", "FromWarehouse")
                         .WithMany()
                         .HasForeignKey("CompanyId", "FromWarehouseId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Inventory.Warehouse", "ToWarehouse")
+                    b.HasOne("DomCoreERP.ModulesEntities.Inventory.Warehouse", "ToWarehouse")
                         .WithMany()
                         .HasForeignKey("CompanyId", "ToWarehouseId")
                         .HasPrincipalKey("CompanyId", "Id")
@@ -3695,17 +3844,23 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("ToWarehouse");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Inventory.StockTransferItem", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Inventory.StockTransferItem", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Product", "Product")
-                        .WithMany("StockTransferItems")
+                    b.HasOne("DomCoreERP.ModulesEntities.Inventory.StockTransfer", null)
+                        .WithMany("Items")
+                        .HasForeignKey("StockTransferId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.Core.Entities.Product", "Product")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "ProductId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Inventory.StockTransfer", "StockTransfer")
-                        .WithMany("Items")
+                    b.HasOne("DomCoreERP.ModulesEntities.Inventory.StockTransfer", "StockTransfer")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "StockTransferId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -3716,16 +3871,16 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("StockTransfer");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Inventory.Warehouse", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Inventory.Warehouse", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Branch", "Branch")
-                        .WithMany("Warehouses")
+                    b.HasOne("DomCoreERP.Core.Entities.Branch", "Branch")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "BranchId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -3734,28 +3889,34 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("Branch");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseOrder", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.PurchaseOrder", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "CreatedByUser")
+                    b.HasOne("DomCoreERP.Core.Entities.User", "CreatedByUser")
                         .WithMany()
                         .HasForeignKey("CreatedBy")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Branch", "Branch")
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.Supplier", null)
+                        .WithMany("PurchaseOrders")
+                        .HasForeignKey("SupplierId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.Core.Entities.Branch", "Branch")
                         .WithMany()
                         .HasForeignKey("CompanyId", "BranchId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Purchasing.Supplier", "Supplier")
-                        .WithMany("PurchaseOrders")
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.Supplier", "Supplier")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "SupplierId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -3768,23 +3929,29 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("Supplier");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseOrderItem", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.PurchaseOrderItem", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Product", "Product")
-                        .WithMany("PurchaseOrderItems")
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.PurchaseOrder", null)
+                        .WithMany("Items")
+                        .HasForeignKey("PurchaseOrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.Core.Entities.Product", "Product")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "ProductId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseOrder", "PurchaseOrder")
-                        .WithMany("Items")
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.PurchaseOrder", "PurchaseOrder")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "PurchaseOrderId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -3795,28 +3962,34 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("PurchaseOrder");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseReceipt", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.PurchaseReceipt", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "ReceivedByUser")
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.PurchaseOrder", null)
+                        .WithMany("Receipts")
+                        .HasForeignKey("PurchaseOrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.Core.Entities.User", "ReceivedByUser")
                         .WithMany()
                         .HasForeignKey("ReceivedBy")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseOrder", "PurchaseOrder")
-                        .WithMany("Receipts")
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.PurchaseOrder", "PurchaseOrder")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "PurchaseOrderId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Inventory.Warehouse", "Warehouse")
+                    b.HasOne("DomCoreERP.ModulesEntities.Inventory.Warehouse", "Warehouse")
                         .WithMany()
                         .HasForeignKey("CompanyId", "WarehouseId")
                         .HasPrincipalKey("CompanyId", "Id")
@@ -3830,23 +4003,35 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("Warehouse");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseReceiptItem", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.PurchaseReceiptItem", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseOrderItem", "PurchaseOrderItem")
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.PurchaseOrderItem", null)
                         .WithMany("ReceiptItems")
+                        .HasForeignKey("PurchaseOrderItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.PurchaseReceipt", null)
+                        .WithMany("Items")
+                        .HasForeignKey("PurchaseReceiptId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.PurchaseOrderItem", "PurchaseOrderItem")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "PurchaseOrderId", "PurchaseOrderItemId")
                         .HasPrincipalKey("CompanyId", "PurchaseOrderId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseReceipt", "PurchaseReceipt")
-                        .WithMany("Items")
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.PurchaseReceipt", "PurchaseReceipt")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "PurchaseReceiptId", "PurchaseOrderId")
                         .HasPrincipalKey("CompanyId", "Id", "PurchaseOrderId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -3857,22 +4042,28 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("PurchaseReceipt");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseReturn", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.PurchaseReturn", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "CreatedByUser")
+                    b.HasOne("DomCoreERP.Core.Entities.User", "CreatedByUser")
                         .WithMany()
                         .HasForeignKey("CreatedBy")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseReceipt", "PurchaseReceipt")
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.PurchaseReceipt", null)
                         .WithMany("Returns")
+                        .HasForeignKey("PurchaseReceiptId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.PurchaseReceipt", "PurchaseReceipt")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "PurchaseReceiptId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -3883,23 +4074,35 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("PurchaseReceipt");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseReturnItem", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.PurchaseReturnItem", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseReceiptItem", "PurchaseReceiptItem")
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.PurchaseReceiptItem", null)
                         .WithMany("ReturnItems")
+                        .HasForeignKey("PurchaseReceiptItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.PurchaseReturn", null)
+                        .WithMany("Items")
+                        .HasForeignKey("PurchaseReturnId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.PurchaseReceiptItem", "PurchaseReceiptItem")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "PurchaseReceiptId", "PurchaseReceiptItemId")
                         .HasPrincipalKey("CompanyId", "PurchaseReceiptId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseReturn", "PurchaseReturn")
-                        .WithMany("Items")
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.PurchaseReturn", "PurchaseReturn")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "PurchaseReturnId", "PurchaseReceiptId")
                         .HasPrincipalKey("CompanyId", "Id", "PurchaseReceiptId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -3910,38 +4113,48 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("PurchaseReturn");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.Supplier", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.Supplier", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.SupplierInvoice", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.SupplierInvoice", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "CreatedByUser")
+                    b.HasOne("DomCoreERP.Core.Entities.User", "CreatedByUser")
                         .WithMany()
                         .HasForeignKey("CreatedBy")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Purchasing.Supplier", "Supplier")
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.PurchaseOrder", null)
                         .WithMany("SupplierInvoices")
+                        .HasForeignKey("PurchaseOrderId");
+
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.Supplier", null)
+                        .WithMany("SupplierInvoices")
+                        .HasForeignKey("SupplierId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.Supplier", "Supplier")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "SupplierId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseOrder", "PurchaseOrder")
-                        .WithMany("SupplierInvoices")
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.PurchaseOrder", "PurchaseOrder")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "PurchaseOrderId", "SupplierId")
                         .HasPrincipalKey("CompanyId", "Id", "SupplierId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -3953,28 +4166,34 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("Supplier");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.SupplierPayment", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.SupplierPayment", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "CreatedByUser")
+                    b.HasOne("DomCoreERP.Core.Entities.User", "CreatedByUser")
                         .WithMany()
                         .HasForeignKey("CreatedBy")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Finance.Account", "Account")
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.SupplierInvoice", null)
+                        .WithMany("Payments")
+                        .HasForeignKey("SupplierInvoiceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.ModulesEntities.Finance.Account", "Account")
                         .WithMany()
                         .HasForeignKey("CompanyId", "AccountId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Purchasing.SupplierInvoice", "SupplierInvoice")
-                        .WithMany("Payments")
+                    b.HasOne("DomCoreERP.ModulesEntities.Purchasing.SupplierInvoice", "SupplierInvoice")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "SupplierInvoiceId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -3987,28 +4206,28 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("SupplierInvoice");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Sales.Invoice", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Sales.Invoice", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", "Company")
-                        .WithMany("Invoices")
+                    b.HasOne("DomCoreERP.Core.Entities.Company", "Company")
+                        .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "CreatedByUser")
+                    b.HasOne("DomCoreERP.Core.Entities.User", "CreatedByUser")
                         .WithMany()
                         .HasForeignKey("CreatedBy")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Branch", "Branch")
+                    b.HasOne("DomCoreERP.Core.Entities.Branch", "Branch")
                         .WithMany()
                         .HasForeignKey("CompanyId", "BranchId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Customer", "Customer")
-                        .WithMany("Invoices")
+                    b.HasOne("DomCoreERP.Core.Entities.Customer", "Customer")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "CustomerId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -4023,17 +4242,23 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("Customer");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Sales.InvoiceItem", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Sales.InvoiceItem", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Sales.Invoice", "Invoice")
+                    b.HasOne("DomCoreERP.ModulesEntities.Sales.Invoice", null)
                         .WithMany("Items")
+                        .HasForeignKey("InvoiceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.ModulesEntities.Sales.Invoice", "Invoice")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "InvoiceId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Product", "Product")
-                        .WithMany("InvoiceItems")
+                    b.HasOne("DomCoreERP.Core.Entities.Product", "Product")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "ProductId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -4044,34 +4269,40 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("Product");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Sales.Payment", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Sales.Payment", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", "Company")
-                        .WithMany("Payments")
+                    b.HasOne("DomCoreERP.Core.Entities.Company", "Company")
+                        .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "ReceivedByUser")
+                    b.HasOne("DomCoreERP.ModulesEntities.Sales.Invoice", null)
+                        .WithMany("Payments")
+                        .HasForeignKey("InvoiceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.Core.Entities.User", "ReceivedByUser")
                         .WithMany()
                         .HasForeignKey("ReceivedBy")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Finance.Account", "Account")
+                    b.HasOne("DomCoreERP.ModulesEntities.Finance.Account", "Account")
                         .WithMany()
                         .HasForeignKey("CompanyId", "AccountId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Branch", "Branch")
+                    b.HasOne("DomCoreERP.Core.Entities.Branch", "Branch")
                         .WithMany()
                         .HasForeignKey("CompanyId", "BranchId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Sales.Invoice", "Invoice")
-                        .WithMany("Payments")
+                    b.HasOne("DomCoreERP.ModulesEntities.Sales.Invoice", "Invoice")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "InvoiceId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -4088,34 +4319,40 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("ReceivedByUser");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Sales.SalesReturn", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Sales.SalesReturn", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "ApprovedByUser")
+                    b.HasOne("DomCoreERP.Core.Entities.User", "ApprovedByUser")
                         .WithMany()
                         .HasForeignKey("ApprovedBy")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Company", null)
+                    b.HasOne("DomCoreERP.Core.Entities.Company", null)
                         .WithMany()
                         .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", "RequestedByUser")
+                    b.HasOne("DomCoreERP.ModulesEntities.Sales.Invoice", null)
+                        .WithMany("SalesReturns")
+                        .HasForeignKey("InvoiceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.Core.Entities.User", "RequestedByUser")
                         .WithMany()
                         .HasForeignKey("RequestedBy")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.Branch", "Branch")
+                    b.HasOne("DomCoreERP.Core.Entities.Branch", "Branch")
                         .WithMany()
                         .HasForeignKey("CompanyId", "BranchId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Sales.Invoice", "Invoice")
-                        .WithMany("SalesReturns")
+                    b.HasOne("DomCoreERP.ModulesEntities.Sales.Invoice", "Invoice")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "InvoiceId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -4130,17 +4367,23 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("RequestedByUser");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Sales.SalesReturnItem", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Sales.SalesReturnItem", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Sales.InvoiceItem", "InvoiceItem")
+                    b.HasOne("DomCoreERP.ModulesEntities.Sales.SalesReturn", null)
+                        .WithMany("Items")
+                        .HasForeignKey("SalesReturnId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DomCoreERP.ModulesEntities.Sales.InvoiceItem", "InvoiceItem")
                         .WithMany()
                         .HasForeignKey("CompanyId", "InvoiceItemId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Modules.Sales.SalesReturn", "SalesReturn")
-                        .WithMany("Items")
+                    b.HasOne("DomCoreERP.ModulesEntities.Sales.SalesReturn", "SalesReturn")
+                        .WithMany()
                         .HasForeignKey("CompanyId", "SalesReturnId")
                         .HasPrincipalKey("CompanyId", "Id")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -4162,7 +4405,7 @@ namespace DomCoreERP.Repository.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<System.Guid>", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", null)
+                    b.HasOne("DomCoreERP.Core.Entities.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -4171,7 +4414,7 @@ namespace DomCoreERP.Repository.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<System.Guid>", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", null)
+                    b.HasOne("DomCoreERP.Core.Entities.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -4186,7 +4429,7 @@ namespace DomCoreERP.Repository.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", null)
+                    b.HasOne("DomCoreERP.Core.Entities.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -4195,92 +4438,59 @@ namespace DomCoreERP.Repository.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<System.Guid>", b =>
                 {
-                    b.HasOne("DomCoreERP.Core.Entities.Core.User", null)
+                    b.HasOne("DomCoreERP.Core.Entities.User", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Branch", b =>
-                {
-                    b.Navigation("Employees");
-
-                    b.Navigation("Warehouses");
-                });
-
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Category", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Category", b =>
                 {
                     b.Navigation("Products");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Company", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Company", b =>
                 {
                     b.Navigation("ActivityLogs");
 
                     b.Navigation("Customers");
-
-                    b.Navigation("InventoryMovements");
-
-                    b.Navigation("Invoices");
-
-                    b.Navigation("Payments");
 
                     b.Navigation("Products");
 
                     b.Navigation("Users");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.CompanyRole", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.CompanyRole", b =>
                 {
                     b.Navigation("Permissions");
 
                     b.Navigation("UserRoles");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Customer", b =>
-                {
-                    b.Navigation("Invoices");
-                });
-
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Module", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Module", b =>
                 {
                     b.Navigation("CompanyModules");
 
                     b.Navigation("Events");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Product", b =>
-                {
-                    b.Navigation("InventoryMovements");
-
-                    b.Navigation("InventorySettings");
-
-                    b.Navigation("InvoiceItems");
-
-                    b.Navigation("PurchaseOrderItems");
-
-                    b.Navigation("StockLevels");
-
-                    b.Navigation("StockTransferItems");
-                });
-
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.Unit", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.Unit", b =>
                 {
                     b.Navigation("Products");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.User", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.User", b =>
                 {
                     b.Navigation("RefreshTokens");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Core.UserCompanyRole", b =>
+            modelBuilder.Entity("DomCoreERP.Core.Entities.UserCompanyRole", b =>
                 {
                     b.Navigation("Branches");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.CRM.Lead", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.CRM.Lead", b =>
                 {
                     b.Navigation("FollowUps");
 
@@ -4289,31 +4499,31 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("Opportunities");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.CRM.Opportunity", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.CRM.Opportunity", b =>
                 {
                     b.Navigation("FollowUps");
 
                     b.Navigation("Interactions");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Finance.Account", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Finance.Account", b =>
                 {
                     b.Navigation("Transactions");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Finance.FinanceCategory", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Finance.FinanceCategory", b =>
                 {
                     b.Navigation("Transactions");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.HR.Department", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.HR.Department", b =>
                 {
                     b.Navigation("Employees");
 
                     b.Navigation("Positions");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.HR.Employee", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.HR.Employee", b =>
                 {
                     b.Navigation("AttendanceRecords");
 
@@ -4322,29 +4532,29 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("LeaveRequests");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.HR.LeaveType", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.HR.LeaveType", b =>
                 {
                     b.Navigation("LeaveBalances");
 
                     b.Navigation("LeaveRequests");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.HR.Position", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.HR.Position", b =>
                 {
                     b.Navigation("Employees");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Inventory.StockTransfer", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Inventory.StockTransfer", b =>
                 {
                     b.Navigation("Items");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Inventory.Warehouse", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Inventory.Warehouse", b =>
                 {
                     b.Navigation("StockLevels");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseOrder", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.PurchaseOrder", b =>
                 {
                     b.Navigation("Items");
 
@@ -4353,41 +4563,41 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("SupplierInvoices");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseOrderItem", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.PurchaseOrderItem", b =>
                 {
                     b.Navigation("ReceiptItems");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseReceipt", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.PurchaseReceipt", b =>
                 {
                     b.Navigation("Items");
 
                     b.Navigation("Returns");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseReceiptItem", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.PurchaseReceiptItem", b =>
                 {
                     b.Navigation("ReturnItems");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.PurchaseReturn", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.PurchaseReturn", b =>
                 {
                     b.Navigation("Items");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.Supplier", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.Supplier", b =>
                 {
                     b.Navigation("PurchaseOrders");
 
                     b.Navigation("SupplierInvoices");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Purchasing.SupplierInvoice", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Purchasing.SupplierInvoice", b =>
                 {
                     b.Navigation("Payments");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Sales.Invoice", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Sales.Invoice", b =>
                 {
                     b.Navigation("Items");
 
@@ -4396,12 +4606,12 @@ namespace DomCoreERP.Repository.Migrations
                     b.Navigation("SalesReturns");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Sales.Payment", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Sales.Payment", b =>
                 {
                     b.Navigation("AccountTransactions");
                 });
 
-            modelBuilder.Entity("DomCoreERP.Core.Entities.Modules.Sales.SalesReturn", b =>
+            modelBuilder.Entity("DomCoreERP.ModulesEntities.Sales.SalesReturn", b =>
                 {
                     b.Navigation("Items");
                 });

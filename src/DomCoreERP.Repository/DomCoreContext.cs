@@ -1,21 +1,20 @@
 using System.Linq.Expressions;
 using System.Reflection;
 using DomCoreERP.Core.Entities;
-using DomCoreERP.Core.Entities.Core;
-using DomCoreERP.Core.Entities.Modules;
-using DomCoreERP.Core.Entities.Modules.CRM;
-using DomCoreERP.Core.Entities.Modules.Finance;
-using DomCoreERP.Core.Entities.Modules.HR;
-using DomCoreERP.Core.Entities.Modules.Inventory;
-using DomCoreERP.Core.Entities.Modules.Purchasing;
-using DomCoreERP.Core.Entities.Modules.Sales;
+
+using DomCoreERP.ModulesEntities.CRM;
+using DomCoreERP.ModulesEntities.Finance;
+using DomCoreERP.ModulesEntities.HR;
+using DomCoreERP.ModulesEntities.Inventory;
+using DomCoreERP.ModulesEntities.Purchasing;
+using DomCoreERP.ModulesEntities.Sales;
 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Query;
 
-using Module = DomCoreERP.Core.Entities.Core.Module;
+using Module = DomCoreERP.Core.Entities.Module;
 
 namespace DomCoreERP.Repository;
 
@@ -42,6 +41,10 @@ public class DomCoreContext : IdentityDbContext<User, IdentityRole<Guid>, Guid>
         
         builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
+        // apply modules configuration
+        builder.ApplyConfigurationsFromAssembly(typeof(AccountConfiguration).Assembly);
+
+
         builder.Entity<User>().ToTable("Users");
         builder.Entity<IdentityRole<Guid>>().ToTable("Roles");
         builder.Entity<IdentityUserRole<Guid>>().ToTable("UserRoles");
@@ -55,7 +58,7 @@ public class DomCoreContext : IdentityDbContext<User, IdentityRole<Guid>, Guid>
             (_currentUser.IsSuperAdmin && _currentUser.ResolvedCompanyId == null) ||
             EF.Property<Guid>(e, nameof(ITenantEntity.CompanyId)) == (_currentUser.ResolvedCompanyId ?? _currentUser.CompanyId);
 
-           // Apply it to every entity implementing ITenantEntity
+        // Apply it to every entity implementing ITenantEntity
         foreach (var entityType in builder.Model.GetEntityTypes())
         {
             if (typeof(ITenantEntity).IsAssignableFrom(entityType.ClrType))
